@@ -1,0 +1,11 @@
+venv/
+.venv-runtime/
+data/
+v1-backup/
+kaggle-notebook/
+__pycache__/
+*.pyc
+patch_*.py
+static/pets/originals/
+static/pets/thumbs/
+screenshots/

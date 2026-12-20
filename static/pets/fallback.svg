@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" role="img" aria-label="Pet photo placeholder">
+  <rect width="640" height="480" fill="#e2e8f0"/>
+  <g fill="#94a3b8">
+    <circle cx="320" cy="270" r="70"/>
+    <circle cx="235" cy="190" r="30"/>
+    <circle cx="290" cy="150" r="30"/>
+    <circle cx="350" cy="150" r="30"/>
+    <circle cx="405" cy="190" r="30"/>
+  </g>
+</svg>

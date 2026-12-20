@@ -1,0 +1,32 @@
+# Competition data must not be redistributed
+data/
+*.csv
+v1-backup/
+artifacts/scored_pets_sample*.json
+
+# Environments and caches
+venv/
+.venv*/
+env/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Full-size photo originals and empty scratch folder (web JPEGs in static/pets/ are committed)
+static/pets/originals/
+static/pets/thumbs/
+
+# Local helper scripts, logs, secrets
+patch_*.py
+*.log
+.env
+.env.*
+kaggle.json
+access_token
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+screenshots/07_synthetic_feed_en.png
+screenshots/08_synthetic_feed_bm.png

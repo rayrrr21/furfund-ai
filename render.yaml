@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: furfund-ai
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: false
+    envVars:
+      - key: PORT
+        value: "10000"

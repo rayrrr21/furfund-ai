@@ -1,0 +1,156 @@
+{
+  "dataset": {
+    "adoption_train_rows": 14993,
+    "adoption_test_rows": 3972,
+    "unique_rescuers": 5595,
+    "long_stay_base_rate": 0.2799,
+    "pawpularity_rows": 9912
+  },
+  "cv_scheme": "5-Fold GroupKFold grouped by RescuerID (zero rescuer leakage; TF-IDF/SVD fit strictly inside each fold)",
+  "long_stay_models": [
+    {
+      "model": "Prior Baseline (Dummy)",
+      "roc_auc": 0.4623,
+      "pr_auc": 0.2638,
+      "log_loss": 0.5941,
+      "brier": 0.202,
+      "ece": 0.0
+    },
+    {
+      "model": "Logistic Regression (Tabular)",
+      "roc_auc": 0.7279,
+      "pr_auc": 0.5025,
+      "log_loss": 0.5269,
+      "brier": 0.1748,
+      "ece": 0.0187
+    },
+    {
+      "model": "LightGBM (Tabular Only)",
+      "roc_auc": 0.753,
+      "pr_auc": 0.537,
+      "log_loss": 0.5085,
+      "brier": 0.1682,
+      "ece": 0.0095
+    },
+    {
+      "model": "LightGBM (Tabular + Text SVD)",
+      "roc_auc": 0.7492,
+      "pr_auc": 0.5321,
+      "log_loss": 0.5117,
+      "brier": 0.1693,
+      "ece": 0.0066
+    }
+  ],
+  "ordinal_adoption_speed": {
+    "qwk_rounded": 0.2423,
+    "qwk_optimized_thresholds": 0.337,
+    "thresholds": [
+      0.515,
+      1.73,
+      2.522,
+      2.785
+    ]
+  },
+  "targeting_metrics": {
+    "top20_long_stay_precision": 0.5749,
+    "base_rate": 0.2799,
+    "top20_lift": 2.05
+  },
+  "subgroup_audit": {
+    "Dogs": {
+      "n": 8132,
+      "actual_long_stay_rate": 0.2969,
+      "pred_mean": 0.2977,
+      "roc_auc": 0.7614
+    },
+    "Cats": {
+      "n": 6861,
+      "actual_long_stay_rate": 0.2599,
+      "pred_mean": 0.2596,
+      "roc_auc": 0.7398
+    },
+    "No Photos (PhotoAmt=0)": {
+      "n": 341,
+      "actual_long_stay_rate": 0.6246,
+      "pred_mean": 0.5846,
+      "roc_auc": 0.6498
+    },
+    "Has Injury (Health>1)": {
+      "n": 515,
+      "actual_long_stay_rate": 0.3592,
+      "pred_mean": 0.3304,
+      "roc_auc": 0.7453
+    },
+    "Senior (Age>=48m)": {
+      "n": 891,
+      "actual_long_stay_rate": 0.3333,
+      "pred_mean": 0.328,
+      "roc_auc": 0.7499
+    },
+    "Solo Rescuer (1 pet)": {
+      "n": 3783,
+      "actual_long_stay_rate": 0.4367,
+      "pred_mean": 0.3329,
+      "roc_auc": 0.7133
+    }
+  },
+  "pawpularity_model": {
+    "n_records": 9912,
+    "target_mean": 38.04,
+    "target_std": 20.59,
+    "rmse_mean_baseline": 20.5919,
+    "rmse_ridge": 20.5941,
+    "rmse_lightgbm": 20.614
+  },
+  "top_features": {
+    "Desc_Upper_Ratio": 495.8,
+    "Desc_Len": 379.8,
+    "Age": 355.2,
+    "Breed1": 340.0,
+    "PhotoAmt": 295.6,
+    "Desc_Words": 286.0,
+    "State": 215.0,
+    "Breed2": 182.6,
+    "Quantity": 147.8,
+    "Fee": 131.2,
+    "Medical_Gaps": 109.4,
+    "Color1": 109.4,
+    "Sterilized": 96.6,
+    "Color2": 94.2,
+    "MaturitySize": 93.8
+  },
+  "runtime": {
+    "artifact_size_mb": 1.47,
+    "median_single_pet_inference_ms": 10.2,
+    "pipeline_wall_sec": 60.3
+  },
+  "unit_economics": {
+    "fx_myr_per_usd": 4.45,
+    "mau_basis": 1000,
+    "median_care_target_rm": 190.0,
+    "mean_care_target_rm": 212.1,
+    "naive_donate_button": {
+      "conversion_rate": 0.012,
+      "avg_gift_rm": 35.0,
+      "gross_rm_per_1k_mau": 420.0,
+      "gross_usd_per_1k_mau": 94.38,
+      "share_reaching_long_stay_pets": 0.2799
+    },
+    "furfund_ai_system": {
+      "micro_conversion_rate": 0.032,
+      "avg_micro_gift_rm": 48.0,
+      "guardian_pass_attach_rate": 0.008,
+      "guardian_pass_rm": 15.0,
+      "gross_rm_per_1k_mau": 1656.0,
+      "gross_usd_per_1k_mau": 372.13,
+      "llm_api_cost_usd": 0.0,
+      "hosting_inference_cost_usd_per_1k_mau": 0.5,
+      "flat_solo_shelter_vps_usd_per_month": 5.0,
+      "net_funds_to_shelters_usd_per_1k_mau": 360.84,
+      "net_margin_pct": 97.0,
+      "roi_vs_infra_cost": 721.7,
+      "share_reaching_long_stay_pets": 0.5749,
+      "long_stay_targeting_lift": 2.05
+    }
+  }
+}

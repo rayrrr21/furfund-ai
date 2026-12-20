@@ -1,0 +1,2446 @@
+[
+  {
+    "PetID": "synthetic-14",
+    "Name": "Bruno",
+    "Type": 1,
+    "Species": "Dog",
+    "Age": 36,
+    "Breed1": 307,
+    "BreedName": "Malaysian Local Mixed (Kampung Dog)",
+    "Gender": 1,
+    "MaturitySize": 3,
+    "FurLength": 1,
+    "Vaccinated": 2,
+    "Dewormed": 2,
+    "Sterilized": 2,
+    "Health": 3,
+    "Quantity": 1,
+    "Fee": 0.0,
+    "State": 41325,
+    "StateName": "Kedah",
+    "PhotoAmt": 1,
+    "VideoAmt": 0,
+    "Description": "Bruno was rescued after a road accident near Alor Setar and needs surgery and recovery care. Despite his injury he is calm and affectionate with his foster carer.",
+    "DescriptionBM": "Bruno diselamatkan selepas kemalangan jalan raya berhampiran Alor Setar dan perlukan pembedahan serta penjagaan pemulihan. Walaupun cedera, dia tenang dan manja dengan penjaga jagaannya.",
+    "is_solo_rescuer": true,
+    "is_synthetic": true,
+    "image_path": "/static/pets/dog_black_tan.jpg",
+    "p_long_stay": 0.7476,
+    "expected_days": 121.6,
+    "care_plan": {
+      "total_care_rm": 1115.0,
+      "funded_days": 60,
+      "urgency_score": 80.4,
+      "items": [
+        {
+          "code": "vaccine",
+          "label": "Core Vaccination",
+          "rm": 65.0,
+          "label_bm": "Vaksinasi Asas"
+        },
+        {
+          "code": "deworm",
+          "label": "Deworming & Parasite Care",
+          "rm": 20.0,
+          "label_bm": "Rawatan Cacing & Parasit"
+        },
+        {
+          "code": "sterilize",
+          "label": "Spay / Neuter Surgery",
+          "rm": 180.0,
+          "label_bm": "Pembedahan Kembiri / Mandul"
+        },
+        {
+          "code": "vet_serious",
+          "label": "Urgent Surgery / Vet Recovery",
+          "rm": 550.0,
+          "label_bm": "Pembedahan / Pemulihan Veterinar Segera"
+        },
+        {
+          "code": "food_board",
+          "label": "60-Day Food & Shelter Care",
+          "rm": 300.0,
+          "label_bm": "Makanan & Penjagaan Tempat Perlindungan 60 Hari"
+        }
+      ],
+      "micro_tiers": [
+        {
+          "tier": "Meal Boost",
+          "rm": 15,
+          "impact": "Provides 3 days of nutritious food",
+          "tier_bm": "Bantuan Makanan"
+        },
+        {
+          "tier": "Care Bundle",
+          "rm": 75,
+          "impact": "Core Vaccination contribution",
+          "tier_bm": "Pakej Penjagaan"
+        },
+        {
+          "tier": "Full Care Sponsor",
+          "rm": 1115,
+          "impact": "Covers all 5 itemized care needs",
+          "tier_bm": "Penaja Penjagaan Penuh"
+        }
+      ],
+      "nudges": [
+        "Add 2-3 additional photos (face close-up + full-body) to boost adopter clicks.",
+        "Solo Rescuer Boost enabled: individual rescuers face 43.7% long-stay rates vs 28.0% overall."
+      ],
+      "nudges_bm": [
+        "Tambah 2-3 gambar lagi (gambar dekat wajah + seluruh badan) untuk menarik lebih ramai bakal pengangkat.",
+        "Galakan Penyelamat Individu diaktifkan: penyelamat individu menghadapi kadar tinggal lama 43.7% berbanding 28.0% keseluruhan."
+      ]
+    }
+  },
+  {
+    "PetID": "synthetic-05",
+    "Name": "Harimau",
+    "Type": 1,
+    "Species": "Dog",
+    "Age": 24,
+    "Breed1": 307,
+    "BreedName": "Malaysian Local Mixed (Brindle Kampung Dog)",
+    "Gender": 1,
+    "MaturitySize": 3,
+    "FurLength": 1,
+    "Vaccinated": 2,
+    "Dewormed": 2,
+    "Sterilized": 2,
+    "Health": 1,
+    "Quantity": 1,
+    "Fee": 0.0,
+    "State": 41330,
+    "StateName": "Perak",
+    "PhotoAmt": 0,
+    "VideoAmt": 0,
+    "Description": "Harimau, a brindle kampung dog, was rescued from an empty lot in Ipoh. Loyal and alert, he would make a great guard companion. Needs vaccination, deworming and neutering.",
+    "DescriptionBM": "Harimau, anjing kampung belang, diselamatkan dari tanah kosong di Ipoh. Setia dan peka, dia sesuai menjadi teman pengawal. Perlukan vaksin, rawatan cacing dan dikembiri.",
+    "is_solo_rescuer": true,
+    "is_synthetic": true,
+    "image_path": "/static/pets/dog_brindle.jpg",
+    "p_long_stay": 0.7633,
+    "expected_days": 125.2,
+    "care_plan": {
+      "total_care_rm": 565.0,
+      "funded_days": 60,
+      "urgency_score": 71.2,
+      "items": [
+        {
+          "code": "vaccine",
+          "label": "Core Vaccination",
+          "rm": 65.0,
+          "label_bm": "Vaksinasi Asas"
+        },
+        {
+          "code": "deworm",
+          "label": "Deworming & Parasite Care",
+          "rm": 20.0,
+          "label_bm": "Rawatan Cacing & Parasit"
+        },
+        {
+          "code": "sterilize",
+          "label": "Spay / Neuter Surgery",
+          "rm": 180.0,
+          "label_bm": "Pembedahan Kembiri / Mandul"
+        },
+        {
+          "code": "food_board",
+          "label": "60-Day Food & Shelter Care",
+          "rm": 300.0,
+          "label_bm": "Makanan & Penjagaan Tempat Perlindungan 60 Hari"
+        }
+      ],
+      "micro_tiers": [
+        {
+          "tier": "Meal Boost",
+          "rm": 15,
+          "impact": "Provides 3 days of nutritious food",
+          "tier_bm": "Bantuan Makanan"
+        },
+        {
+          "tier": "Care Bundle",
+          "rm": 75,
+          "impact": "Core Vaccination contribution",
+          "tier_bm": "Pakej Penjagaan"
+        },
+        {
+          "tier": "Full Care Sponsor",
+          "rm": 565,
+          "impact": "Covers all 4 itemized care needs",
+          "tier_bm": "Penaja Penjagaan Penuh"
+        }
+      ],
+      "nudges": [
+        "Upload at least 2 daylight photos (0-photo profiles have 62.5% long-stay rate vs 27.2% with photos).",
+        "Solo Rescuer Boost enabled: individual rescuers face 43.7% long-stay rates vs 28.0% overall."
+      ],
+      "nudges_bm": [
+        "Muat naik sekurang-kurangnya 2 gambar waktu siang (profil tanpa gambar mempunyai kadar tinggal lama 62.5% berbanding 27.2% bagi profil bergambar).",
+        "Galakan Penyelamat Individu diaktifkan: penyelamat individu menghadapi kadar tinggal lama 43.7% berbanding 28.0% keseluruhan."
+      ]
+    }
+  },
+  {
+    "PetID": "synthetic-01",
+    "Name": "Kacang",
+    "Type": 1,
+    "Species": "Dog",
+    "Age": 30,
+    "Breed1": 307,
+    "BreedName": "Malaysian Local Mixed (Kampung Dog)",
+    "Gender": 1,
+    "MaturitySize": 2,
+    "FurLength": 1,
+    "Vaccinated": 2,
+    "Dewormed": 2,
+    "Sterilized": 2,
+    "Health": 2,
+    "Quantity": 1,
+    "Fee": 0.0,
+    "State": 41326,
+    "StateName": "Selangor",
+    "PhotoAmt": 2,
+    "VideoAmt": 0,
+    "Description": "Kacang was found limping near a pasar malam in Shah Alam and is recovering from a small leg wound. Gentle, food-motivated, and learning to trust people. Needs vaccination, deworming and neutering.",
+    "DescriptionBM": "Kacang ditemui berjalan tempang berhampiran pasar malam di Shah Alam dan sedang pulih daripada luka kecil di kaki. Lembut, suka makanan, dan sedang belajar mempercayai manusia. Perlukan vaksin, rawatan cacing dan dikembiri.",
+    "is_solo_rescuer": true,
+    "is_synthetic": true,
+    "image_path": "/static/pets/dog_kampung_tan.jpg",
+    "p_long_stay": 0.6664,
+    "expected_days": 114.3,
+    "care_plan": {
+      "total_care_rm": 730.0,
+      "funded_days": 57,
+      "urgency_score": 68.3,
+      "items": [
+        {
+          "code": "vaccine",
+          "label": "Core Vaccination",
+          "rm": 65.0,
+          "label_bm": "Vaksinasi Asas"
+        },
+        {
+          "code": "deworm",
+          "label": "Deworming & Parasite Care",
+          "rm": 20.0,
+          "label_bm": "Rawatan Cacing & Parasit"
+        },
+        {
+          "code": "sterilize",
+          "label": "Spay / Neuter Surgery",
+          "rm": 180.0,
+          "label_bm": "Pembedahan Kembiri / Mandul"
+        },
+        {
+          "code": "vet_minor",
+          "label": "Minor Injury Vet Treatment",
+          "rm": 180.0,
+          "label_bm": "Rawatan Veterinar Kecederaan Ringan"
+        },
+        {
+          "code": "food_board",
+          "label": "57-Day Food & Shelter Care",
+          "rm": 285.0,
+          "label_bm": "Makanan & Penjagaan Tempat Perlindungan 57 Hari"
+        }
+      ],
+      "micro_tiers": [
+        {
+          "tier": "Meal Boost",
+          "rm": 15,
+          "impact": "Provides 3 days of nutritious food",
+          "tier_bm": "Bantuan Makanan"
+        },
+        {
+          "tier": "Care Bundle",
+          "rm": 75,
+          "impact": "Core Vaccination contribution",
+          "tier_bm": "Pakej Penjagaan"
+        },
+        {
+          "tier": "Full Care Sponsor",
+          "rm": 730,
+          "impact": "Covers all 5 itemized care needs",
+          "tier_bm": "Penaja Penjagaan Penuh"
+        }
+      ],
+      "nudges": [
+        "Solo Rescuer Boost enabled: individual rescuers face 43.7% long-stay rates vs 28.0% overall."
+      ],
+      "nudges_bm": [
+        "Galakan Penyelamat Individu diaktifkan: penyelamat individu menghadapi kadar tinggal lama 43.7% berbanding 28.0% keseluruhan."
+      ]
+    }
+  },
+  {
+    "PetID": "synthetic-13",
+    "Name": "Teddy",
+    "Type": 1,
+    "Species": "Dog",
+    "Age": 84,
+    "Breed1": 307,
+    "BreedName": "Malaysian Local Mixed (Kampung Dog)",
+    "Gender": 1,
+    "MaturitySize": 3,
+    "FurLength": 2,
+    "Vaccinated": 3,
+    "Dewormed": 3,
+    "Sterilized": 2,
+    "Health": 1,
+    "Quantity": 1,
+    "Fee": 0.0,
+    "State": 41335,
+    "StateName": "Pahang",
+    "PhotoAmt": 0,
+    "VideoAmt": 0,
+    "Description": "Teddy is a fluffy cream senior found wandering near Kuantan. Gentle and quiet, his vaccination history is unknown and he needs neutering and a senior check-up.",
+    "DescriptionBM": "Teddy ialah anjing warga emas berwarna krim yang berbulu lebat, ditemui merayau berhampiran Kuantan. Lembut dan pendiam, sejarah vaksinnya tidak diketahui dan dia perlukan dikembiri serta pemeriksaan warga emas.",
+    "is_solo_rescuer": true,
+    "is_synthetic": true,
+    "image_path": "/static/pets/dog_white_senior.jpg",
+    "p_long_stay": 0.7522,
+    "expected_days": 117.8,
+    "care_plan": {
+      "total_care_rm": 565.0,
+      "funded_days": 59,
+      "urgency_score": 64.6,
+      "items": [
+        {
+          "code": "sterilize",
+          "label": "Spay / Neuter Surgery",
+          "rm": 180.0,
+          "label_bm": "Pembedahan Kembiri / Mandul"
+        },
+        {
+          "code": "senior",
+          "label": "Senior Wellness Checkup",
+          "rm": 90.0,
+          "label_bm": "Pemeriksaan Kesihatan Haiwan Warga Emas"
+        },
+        {
+          "code": "food_board",
+          "label": "59-Day Food & Shelter Care",
+          "rm": 295.0,
+          "label_bm": "Makanan & Penjagaan Tempat Perlindungan 59 Hari"
+        }
+      ],
+      "micro_tiers": [
+        {
+          "tier": "Meal Boost",
+          "rm": 15,
+          "impact": "Provides 3 days of nutritious food",
+          "tier_bm": "Bantuan Makanan"
+        },
+        {
+          "tier": "Care Bundle",
+          "rm": 75,
+          "impact": "Spay / Neuter Surgery contribution",
+          "tier_bm": "Pakej Penjagaan"
+        },
+        {
+          "tier": "Full Care Sponsor",
+          "rm": 565,
+          "impact": "Covers all 3 itemized care needs",
+          "tier_bm": "Penaja Penjagaan Penuh"
+        }
+      ],
+      "nudges": [
+        "Upload at least 2 daylight photos (0-photo profiles have 62.5% long-stay rate vs 27.2% with photos).",
+        "Verify 'Not Sure' medical fields — verified medical status improves donor trust.",
+        "Solo Rescuer Boost enabled: individual rescuers face 43.7% long-stay rates vs 28.0% overall."
+      ],
+      "nudges_bm": [
+        "Muat naik sekurang-kurangnya 2 gambar waktu siang (profil tanpa gambar mempunyai kadar tinggal lama 62.5% berbanding 27.2% bagi profil bergambar).",
+        "Sahkan medan perubatan 'Tidak Pasti' - status perubatan yang disahkan meningkatkan kepercayaan penderma.",
+        "Galakan Penyelamat Individu diaktifkan: penyelamat individu menghadapi kadar tinggal lama 43.7% berbanding 28.0% keseluruhan."
+      ]
+    }
+  },
+  {
+    "PetID": "synthetic-19",
+    "Name": "Kelabu",
+    "Type": 2,
+    "Species": "Cat",
+    "Age": 10,
+    "Breed1": 266,
+    "BreedName": "Domestic Short Hair (Grey Tabby)",
+    "Gender": 2,
+    "MaturitySize": 1,
+    "FurLength": 1,
+    "Vaccinated": 2,
+    "Dewormed": 2,
+    "Sterilized": 2,
+    "Health": 1,
+    "Quantity": 1,
+    "Fee": 0.0,
+    "State": 41401,
+    "StateName": "Kuala Lumpur",
+    "PhotoAmt": 0,
+    "VideoAmt": 0,
+    "Description": "Kelabu is a grey tabby youngster found in a parking lot in Cheras. Needs photos, vaccination, deworming and spaying.",
+    "DescriptionBM": "Kelabu ialah kucing kelabu belang muda yang ditemui di tempat letak kereta di Cheras. Perlukan gambar, vaksin, rawatan cacing dan dimandulkan.",
+    "is_solo_rescuer": true,
+    "is_synthetic": true,
+    "image_path": "/static/pets/cat_grey_tabby.jpg",
+    "p_long_stay": 0.6306,
+    "expected_days": 112.9,
+    "care_plan": {
+      "total_care_rm": 391.0,
+      "funded_days": 56,
+      "urgency_score": 64.5,
+      "items": [
+        {
+          "code": "vaccine",
+          "label": "Core Vaccination",
+          "rm": 55.0,
+          "label_bm": "Vaksinasi Asas"
+        },
+        {
+          "code": "deworm",
+          "label": "Deworming & Parasite Care",
+          "rm": 20.0,
+          "label_bm": "Rawatan Cacing & Parasit"
+        },
+        {
+          "code": "sterilize",
+          "label": "Spay / Neuter Surgery",
+          "rm": 120.0,
+          "label_bm": "Pembedahan Kembiri / Mandul"
+        },
+        {
+          "code": "food_board",
+          "label": "56-Day Food & Shelter Care",
+          "rm": 196.0,
+          "label_bm": "Makanan & Penjagaan Tempat Perlindungan 56 Hari"
+        }
+      ],
+      "micro_tiers": [
+        {
+          "tier": "Meal Boost",
+          "rm": 15,
+          "impact": "Provides 4 days of nutritious food",
+          "tier_bm": "Bantuan Makanan"
+        },
+        {
+          "tier": "Care Bundle",
+          "rm": 75,
+          "impact": "Core Vaccination contribution",
+          "tier_bm": "Pakej Penjagaan"
+        },
+        {
+          "tier": "Full Care Sponsor",
+          "rm": 390,
+          "impact": "Covers all 4 itemized care needs",
+          "tier_bm": "Penaja Penjagaan Penuh"
+        }
+      ],
+      "nudges": [
+        "Upload at least 2 daylight photos (0-photo profiles have 62.5% long-stay rate vs 27.2% with photos).",
+        "Solo Rescuer Boost enabled: individual rescuers face 43.7% long-stay rates vs 28.0% overall."
+      ],
+      "nudges_bm": [
+        "Muat naik sekurang-kurangnya 2 gambar waktu siang (profil tanpa gambar mempunyai kadar tinggal lama 62.5% berbanding 27.2% bagi profil bergambar).",
+        "Galakan Penyelamat Individu diaktifkan: penyelamat individu menghadapi kadar tinggal lama 43.7% berbanding 28.0% keseluruhan."
+      ]
+    }
+  },
+  {
+    "PetID": "synthetic-09",
+    "Name": "Abu",
+    "Type": 2,
+    "Species": "Cat",
+    "Age": 72,
+    "Breed1": 266,
+    "BreedName": "Domestic Short Hair (Grey Tabby)",
+    "Gender": 1,
+    "MaturitySize": 2,
+    "FurLength": 1,
+    "Vaccinated": 3,
+    "Dewormed": 3,
+    "Sterilized": 3,
+    "Health": 2,
+    "Quantity": 1,
+    "Fee": 0.0,
+    "State": 41345,
+    "StateName": "Sabah",
+    "PhotoAmt": 1,
+    "VideoAmt": 0,
+    "Description": "Abu is a quiet grey tabby senior found near a Kota Kinabalu market with a scratched ear. His medical history is unknown, and he is slowly warming up to volunteers.",
+    "DescriptionBM": "Abu ialah kucing kelabu belang warga emas yang pendiam, ditemui berhampiran pasar di Kota Kinabalu dengan telinga tercalar. Sejarah perubatannya tidak diketahui, dan dia perlahan-lahan mula mesra dengan sukarelawan.",
+    "is_solo_rescuer": true,
+    "is_synthetic": true,
+    "image_path": "/static/pets/cat_grey_tabby_2.jpg",
+    "p_long_stay": 0.7402,
+    "expected_days": 118.3,
+    "care_plan": {
+      "total_care_rm": 476.0,
+      "funded_days": 59,
+      "urgency_score": 60.0,
+      "items": [
+        {
+          "code": "vet_minor",
+          "label": "Minor Injury Vet Treatment",
+          "rm": 180.0,
+          "label_bm": "Rawatan Veterinar Kecederaan Ringan"
+        },
+        {
+          "code": "senior",
+          "label": "Senior Wellness Checkup",
+          "rm": 90.0,
+          "label_bm": "Pemeriksaan Kesihatan Haiwan Warga Emas"
+        },
+        {
+          "code": "food_board",
+          "label": "59-Day Food & Shelter Care",
+          "rm": 206.0,
+          "label_bm": "Makanan & Penjagaan Tempat Perlindungan 59 Hari"
+        }
+      ],
+      "micro_tiers": [
+        {
+          "tier": "Meal Boost",
+          "rm": 15,
+          "impact": "Provides 4 days of nutritious food",
+          "tier_bm": "Bantuan Makanan"
+        },
+        {
+          "tier": "Care Bundle",
+          "rm": 75,
+          "impact": "Minor Injury Vet Treatment contribution",
+          "tier_bm": "Pakej Penjagaan"
+        },
+        {
+          "tier": "Full Care Sponsor",
+          "rm": 475,
+          "impact": "Covers all 3 itemized care needs",
+          "tier_bm": "Penaja Penjagaan Penuh"
+        }
+      ],
+      "nudges": [
+        "Add 2-3 additional photos (face close-up + full-body) to boost adopter clicks.",
+        "Verify 'Not Sure' medical fields — verified medical status improves donor trust.",
+        "Solo Rescuer Boost enabled: individual rescuers face 43.7% long-stay rates vs 28.0% overall."
+      ],
+      "nudges_bm": [
+        "Tambah 2-3 gambar lagi (gambar dekat wajah + seluruh badan) untuk menarik lebih ramai bakal pengangkat.",
+        "Sahkan medan perubatan 'Tidak Pasti' - status perubatan yang disahkan meningkatkan kepercayaan penderma.",
+        "Galakan Penyelamat Individu diaktifkan: penyelamat individu menghadapi kadar tinggal lama 43.7% berbanding 28.0% keseluruhan."
+      ]
+    }
+  },
+  {
+    "PetID": "synthetic-18",
+    "Name": "Dutah",
+    "Type": 2,
+    "Species": "Cat",
+    "Age": 16,
+    "Breed1": 266,
+    "BreedName": "Domestic Short Hair (Tuxedo)",
+    "Gender": 1,
+    "MaturitySize": 2,
+    "FurLength": 1,
+    "Vaccinated": 2,
+    "Dewormed": 2,
+    "Sterilized": 2,
+    "Health": 1,
+    "Quantity": 1,
+    "Fee": 0.0,
+    "State": 41330,
+    "StateName": "Perak",
+    "PhotoAmt": 1,
+    "VideoAmt": 0,
+    "Description": "Dutah is a tuxedo boy rescued from a construction site in Ipoh. Playful with feather toys and getting braver every day.",
+    "DescriptionBM": "Dutah ialah kucing jantan tuxedo yang diselamatkan dari tapak pembinaan di Ipoh. Suka bermain dengan mainan bulu dan semakin berani setiap hari.",
+    "is_solo_rescuer": true,
+    "is_synthetic": true,
+    "image_path": "/static/pets/cat_tuxedo.jpg",
+    "p_long_stay": 0.6112,
+    "expected_days": 101.4,
+    "care_plan": {
+      "total_care_rm": 373.0,
+      "funded_days": 51,
+      "urgency_score": 53.6,
+      "items": [
+        {
+          "code": "vaccine",
+          "label": "Core Vaccination",
+          "rm": 55.0,
+          "label_bm": "Vaksinasi Asas"
+        },
+        {
+          "code": "deworm",
+          "label": "Deworming & Parasite Care",
+          "rm": 20.0,
+          "label_bm": "Rawatan Cacing & Parasit"
+        },
+        {
+          "code": "sterilize",
+          "label": "Spay / Neuter Surgery",
+          "rm": 120.0,
+          "label_bm": "Pembedahan Kembiri / Mandul"
+        },
+        {
+          "code": "food_board",
+          "label": "51-Day Food & Shelter Care",
+          "rm": 178.0,
+          "label_bm": "Makanan & Penjagaan Tempat Perlindungan 51 Hari"
+        }
+      ],
+      "micro_tiers": [
+        {
+          "tier": "Meal Boost",
+          "rm": 15,
+          "impact": "Provides 4 days of nutritious food",
+          "tier_bm": "Bantuan Makanan"
+        },
+        {
+          "tier": "Care Bundle",
+          "rm": 75,
+          "impact": "Core Vaccination contribution",
+          "tier_bm": "Pakej Penjagaan"
+        },
+        {
+          "tier": "Full Care Sponsor",
+          "rm": 375,
+          "impact": "Covers all 4 itemized care needs",
+          "tier_bm": "Penaja Penjagaan Penuh"
+        }
+      ],
+      "nudges": [
+        "Add 2-3 additional photos (face close-up + full-body) to boost adopter clicks.",
+        "Solo Rescuer Boost enabled: individual rescuers face 43.7% long-stay rates vs 28.0% overall."
+      ],
+      "nudges_bm": [
+        "Tambah 2-3 gambar lagi (gambar dekat wajah + seluruh badan) untuk menarik lebih ramai bakal pengangkat.",
+        "Galakan Penyelamat Individu diaktifkan: penyelamat individu menghadapi kadar tinggal lama 43.7% berbanding 28.0% keseluruhan."
+      ]
+    }
+  },
+  {
+    "PetID": "synthetic-25",
+    "Name": "Koko",
+    "Type": 1,
+    "Species": "Dog",
+    "Age": 15,
+    "Breed1": 307,
+    "BreedName": "Malaysian Local Mixed (Kampung Dog)",
+    "Gender": 2,
+    "MaturitySize": 2,
+    "FurLength": 1,
+    "Vaccinated": 2,
+    "Dewormed": 2,
+    "Sterilized": 2,
+    "Health": 1,
+    "Quantity": 1,
+    "Fee": 0.0,
+    "State": 41345,
+    "StateName": "Sabah",
+    "PhotoAmt": 1,
+    "VideoAmt": 0,
+    "Description": "Koko is a young chocolate-brown kampung dog from Sandakan. Friendly with everyone and needs vaccination, deworming and spaying.",
+    "DescriptionBM": "Koko ialah anjing kampung muda berwarna coklat gelap dari Sandakan. Mesra dengan semua orang dan perlukan vaksin, rawatan cacing dan dimandulkan.",
+    "is_solo_rescuer": true,
+    "is_synthetic": true,
+    "image_path": "/static/pets/dog_puppy_brown.jpg",
+    "p_long_stay": 0.5682,
+    "expected_days": 95.4,
+    "care_plan": {
+      "total_care_rm": 505.0,
+      "funded_days": 48,
+      "urgency_score": 51.4,
+      "items": [
+        {
+          "code": "vaccine",
+          "label": "Core Vaccination",
+          "rm": 65.0,
+          "label_bm": "Vaksinasi Asas"
+        },
+        {
+          "code": "deworm",
+          "label": "Deworming & Parasite Care",
+          "rm": 20.0,
+          "label_bm": "Rawatan Cacing & Parasit"
+        },
+        {
+          "code": "sterilize",
+          "label": "Spay / Neuter Surgery",
+          "rm": 180.0,
+          "label_bm": "Pembedahan Kembiri / Mandul"
+        },
+        {
+          "code": "food_board",
+          "label": "48-Day Food & Shelter Care",
+          "rm": 240.0,
+          "label_bm": "Makanan & Penjagaan Tempat Perlindungan 48 Hari"
+        }
+      ],
+      "micro_tiers": [
+        {
+          "tier": "Meal Boost",
+          "rm": 15,
+          "impact": "Provides 3 days of nutritious food",
+          "tier_bm": "Bantuan Makanan"
+        },
+        {
+          "tier": "Care Bundle",
+          "rm": 75,
+          "impact": "Core Vaccination contribution",
+          "tier_bm": "Pakej Penjagaan"
+        },
+        {
+          "tier": "Full Care Sponsor",
+          "rm": 505,
+          "impact": "Covers all 4 itemized care needs",
+          "tier_bm": "Penaja Penjagaan Penuh"
+        }
+      ],
+      "nudges": [
+        "Add 2-3 additional photos (face close-up + full-body) to boost adopter clicks.",
+        "Solo Rescuer Boost enabled: individual rescuers face 43.7% long-stay rates vs 28.0% overall."
+      ],
+      "nudges_bm": [
+        "Tambah 2-3 gambar lagi (gambar dekat wajah + seluruh badan) untuk menarik lebih ramai bakal pengangkat.",
+        "Galakan Penyelamat Individu diaktifkan: penyelamat individu menghadapi kadar tinggal lama 43.7% berbanding 28.0% keseluruhan."
+      ]
+    }
+  },
+  {
+    "PetID": "synthetic-20",
+    "Name": "Limau",
+    "Type": 2,
+    "Species": "Cat",
+    "Age": 3,
+    "Breed1": 266,
+    "BreedName": "Domestic Short Hair (Orange and White)",
+    "Gender": 1,
+    "MaturitySize": 1,
+    "FurLength": 1,
+    "Vaccinated": 2,
+    "Dewormed": 2,
+    "Sterilized": 3,
+    "Health": 2,
+    "Quantity": 1,
+    "Fee": 0.0,
+    "State": 41367,
+    "StateName": "Kelantan",
+    "PhotoAmt": 1,
+    "VideoAmt": 0,
+    "Description": "Limau is an orange kitten recovering from a minor eye infection in Kota Bharu. Sweet and sleepy, he needs treatment, vaccines and deworming.",
+    "DescriptionBM": "Limau ialah anak kucing oren yang sedang pulih daripada jangkitan mata ringan di Kota Bharu. Comel dan suka tidur, dia perlukan rawatan, vaksin dan rawatan cacing.",
+    "is_solo_rescuer": true,
+    "is_synthetic": true,
+    "image_path": "/static/pets/cat_kitten_orange.jpg",
+    "p_long_stay": 0.4388,
+    "expected_days": 74.6,
+    "care_plan": {
+      "total_care_rm": 385.0,
+      "funded_days": 37,
+      "urgency_score": 50.9,
+      "items": [
+        {
+          "code": "vaccine",
+          "label": "Core Vaccination",
+          "rm": 55.0,
+          "label_bm": "Vaksinasi Asas"
+        },
+        {
+          "code": "deworm",
+          "label": "Deworming & Parasite Care",
+          "rm": 20.0,
+          "label_bm": "Rawatan Cacing & Parasit"
+        },
+        {
+          "code": "vet_minor",
+          "label": "Minor Injury Vet Treatment",
+          "rm": 180.0,
+          "label_bm": "Rawatan Veterinar Kecederaan Ringan"
+        },
+        {
+          "code": "food_board",
+          "label": "37-Day Food & Shelter Care",
+          "rm": 130.0,
+          "label_bm": "Makanan & Penjagaan Tempat Perlindungan 37 Hari"
+        }
+      ],
+      "micro_tiers": [
+        {
+          "tier": "Meal Boost",
+          "rm": 15,
+          "impact": "Provides 4 days of nutritious food",
+          "tier_bm": "Bantuan Makanan"
+        },
+        {
+          "tier": "Care Bundle",
+          "rm": 75,
+          "impact": "Core Vaccination contribution",
+          "tier_bm": "Pakej Penjagaan"
+        },
+        {
+          "tier": "Full Care Sponsor",
+          "rm": 385,
+          "impact": "Covers all 4 itemized care needs",
+          "tier_bm": "Penaja Penjagaan Penuh"
+        }
+      ],
+      "nudges": [
+        "Add 2-3 additional photos (face close-up + full-body) to boost adopter clicks.",
+        "Verify 'Not Sure' medical fields — verified medical status improves donor trust.",
+        "Solo Rescuer Boost enabled: individual rescuers face 43.7% long-stay rates vs 28.0% overall."
+      ],
+      "nudges_bm": [
+        "Tambah 2-3 gambar lagi (gambar dekat wajah + seluruh badan) untuk menarik lebih ramai bakal pengangkat.",
+        "Sahkan medan perubatan 'Tidak Pasti' - status perubatan yang disahkan meningkatkan kepercayaan penderma.",
+        "Galakan Penyelamat Individu diaktifkan: penyelamat individu menghadapi kadar tinggal lama 43.7% berbanding 28.0% keseluruhan."
+      ]
+    }
+  },
+  {
+    "PetID": "synthetic-02",
+    "Name": "Arang",
+    "Type": 1,
+    "Species": "Dog",
+    "Age": 54,
+    "Breed1": 307,
+    "BreedName": "Malaysian Local Mixed (Kampung Dog)",
+    "Gender": 1,
+    "MaturitySize": 2,
+    "FurLength": 1,
+    "Vaccinated": 2,
+    "Dewormed": 1,
+    "Sterilized": 2,
+    "Health": 1,
+    "Quantity": 1,
+    "Fee": 0.0,
+    "State": 41336,
+    "StateName": "Johor",
+    "PhotoAmt": 3,
+    "VideoAmt": 0,
+    "Description": "Arang is a calm black-and-tan kampung dog who waited months at a small Johor foster home. Good with older children, walks well on a leash, still needs his core vaccines and neutering.",
+    "DescriptionBM": "Arang ialah anjing kampung hitam dan sawo matang yang tenang, menunggu berbulan-bulan di rumah jagaan kecil di Johor. Baik dengan kanak-kanak, berjalan baik bertali, masih perlukan vaksin asas dan dikembiri.",
+    "is_solo_rescuer": true,
+    "is_synthetic": true,
+    "image_path": "/static/pets/dog_black_tan.jpg",
+    "p_long_stay": 0.5435,
+    "expected_days": 89.4,
+    "care_plan": {
+      "total_care_rm": 560.0,
+      "funded_days": 45,
+      "urgency_score": 50.2,
+      "items": [
+        {
+          "code": "vaccine",
+          "label": "Core Vaccination",
+          "rm": 65.0,
+          "label_bm": "Vaksinasi Asas"
+        },
+        {
+          "code": "sterilize",
+          "label": "Spay / Neuter Surgery",
+          "rm": 180.0,
+          "label_bm": "Pembedahan Kembiri / Mandul"
+        },
+        {
+          "code": "senior",
+          "label": "Senior Wellness Checkup",
+          "rm": 90.0,
+          "label_bm": "Pemeriksaan Kesihatan Haiwan Warga Emas"
+        },
+        {
+          "code": "food_board",
+          "label": "45-Day Food & Shelter Care",
+          "rm": 225.0,
+          "label_bm": "Makanan & Penjagaan Tempat Perlindungan 45 Hari"
+        }
+      ],
+      "micro_tiers": [
+        {
+          "tier": "Meal Boost",
+          "rm": 15,
+          "impact": "Provides 3 days of nutritious food",
+          "tier_bm": "Bantuan Makanan"
+        },
+        {
+          "tier": "Care Bundle",
+          "rm": 75,
+          "impact": "Core Vaccination contribution",
+          "tier_bm": "Pakej Penjagaan"
+        },
+        {
+          "tier": "Full Care Sponsor",
+          "rm": 560,
+          "impact": "Covers all 4 itemized care needs",
+          "tier_bm": "Penaja Penjagaan Penuh"
+        }
+      ],
+      "nudges": [
+        "Solo Rescuer Boost enabled: individual rescuers face 43.7% long-stay rates vs 28.0% overall."
+      ],
+      "nudges_bm": [
+        "Galakan Penyelamat Individu diaktifkan: penyelamat individu menghadapi kadar tinggal lama 43.7% berbanding 28.0% keseluruhan."
+      ]
+    }
+  },
+  {
+    "PetID": "synthetic-24",
+    "Name": "Awan",
+    "Type": 1,
+    "Species": "Dog",
+    "Age": 96,
+    "Breed1": 307,
+    "BreedName": "Malaysian Local Mixed (Kampung Dog)",
+    "Gender": 1,
+    "MaturitySize": 3,
+    "FurLength": 2,
+    "Vaccinated": 1,
+    "Dewormed": 1,
+    "Sterilized": 1,
+    "Health": 2,
+    "Quantity": 1,
+    "Fee": 0.0,
+    "State": 41342,
+    "StateName": "Sarawak",
+    "PhotoAmt": 2,
+    "VideoAmt": 0,
+    "Description": "Awan is a gentle senior recovering from a minor skin wound in Kuching. Fully vaccinated and neutered, he just wants a soft bed and company.",
+    "DescriptionBM": "Awan ialah anjing warga emas yang lembut, sedang pulih daripada luka kulit ringan di Kuching. Sudah divaksin dan dikembiri sepenuhnya, dia hanya mahukan katil empuk dan teman.",
+    "is_solo_rescuer": false,
+    "is_synthetic": true,
+    "image_path": "/static/pets/dog_white_senior.jpg",
+    "p_long_stay": 0.5876,
+    "expected_days": 109.7,
+    "care_plan": {
+      "total_care_rm": 545.0,
+      "funded_days": 55,
+      "urgency_score": 47.4,
+      "items": [
+        {
+          "code": "vet_minor",
+          "label": "Minor Injury Vet Treatment",
+          "rm": 180.0,
+          "label_bm": "Rawatan Veterinar Kecederaan Ringan"
+        },
+        {
+          "code": "senior",
+          "label": "Senior Wellness Checkup",
+          "rm": 90.0,
+          "label_bm": "Pemeriksaan Kesihatan Haiwan Warga Emas"
+        },
+        {
+          "code": "food_board",
+          "label": "55-Day Food & Shelter Care",
+          "rm": 275.0,
+          "label_bm": "Makanan & Penjagaan Tempat Perlindungan 55 Hari"
+        }
+      ],
+      "micro_tiers": [
+        {
+          "tier": "Meal Boost",
+          "rm": 15,
+          "impact": "Provides 3 days of nutritious food",
+          "tier_bm": "Bantuan Makanan"
+        },
+        {
+          "tier": "Care Bundle",
+          "rm": 75,
+          "impact": "Minor Injury Vet Treatment contribution",
+          "tier_bm": "Pakej Penjagaan"
+        },
+        {
+          "tier": "Full Care Sponsor",
+          "rm": 545,
+          "impact": "Covers all 3 itemized care needs",
+          "tier_bm": "Penaja Penjagaan Penuh"
+        }
+      ],
+      "nudges": [],
+      "nudges_bm": []
+    }
+  },
+  {
+    "PetID": "synthetic-23",
+    "Name": "Roti",
+    "Type": 1,
+    "Species": "Dog",
+    "Age": 7,
+    "Breed1": 307,
+    "BreedName": "Malaysian Local Mixed (Brindle Kampung Dog)",
+    "Gender": 2,
+    "MaturitySize": 1,
+    "FurLength": 1,
+    "Vaccinated": 2,
+    "Dewormed": 2,
+    "Sterilized": 3,
+    "Health": 1,
+    "Quantity": 1,
+    "Fee": 0.0,
+    "State": 41327,
+    "StateName": "Pulau Pinang",
+    "PhotoAmt": 3,
+    "VideoAmt": 0,
+    "Description": "Roti is a brindle puppy from Penang with a big personality. Loves chewing toys and needs vaccines and deworming.",
+    "DescriptionBM": "Roti ialah anak anjing belang dari Pulau Pinang yang bersemangat. Suka mengunyah mainan dan perlukan vaksin serta rawatan cacing.",
+    "is_solo_rescuer": false,
+    "is_synthetic": true,
+    "image_path": "/static/pets/dog_brindle.jpg",
+    "p_long_stay": 0.7003,
+    "expected_days": 111.0,
+    "care_plan": {
+      "total_care_rm": 360.0,
+      "funded_days": 55,
+      "urgency_score": 47.0,
+      "items": [
+        {
+          "code": "vaccine",
+          "label": "Core Vaccination",
+          "rm": 65.0,
+          "label_bm": "Vaksinasi Asas"
+        },
+        {
+          "code": "deworm",
+          "label": "Deworming & Parasite Care",
+          "rm": 20.0,
+          "label_bm": "Rawatan Cacing & Parasit"
+        },
+        {
+          "code": "food_board",
+          "label": "55-Day Food & Shelter Care",
+          "rm": 275.0,
+          "label_bm": "Makanan & Penjagaan Tempat Perlindungan 55 Hari"
+        }
+      ],
+      "micro_tiers": [
+        {
+          "tier": "Meal Boost",
+          "rm": 15,
+          "impact": "Provides 3 days of nutritious food",
+          "tier_bm": "Bantuan Makanan"
+        },
+        {
+          "tier": "Care Bundle",
+          "rm": 75,
+          "impact": "Core Vaccination contribution",
+          "tier_bm": "Pakej Penjagaan"
+        },
+        {
+          "tier": "Full Care Sponsor",
+          "rm": 360,
+          "impact": "Covers all 3 itemized care needs",
+          "tier_bm": "Penaja Penjagaan Penuh"
+        }
+      ],
+      "nudges": [
+        "Verify 'Not Sure' medical fields — verified medical status improves donor trust."
+      ],
+      "nudges_bm": [
+        "Sahkan medan perubatan 'Tidak Pasti' - status perubatan yang disahkan meningkatkan kepercayaan penderma."
+      ]
+    }
+  },
+  {
+    "PetID": "synthetic-11",
+    "Name": "Kopi",
+    "Type": 1,
+    "Species": "Dog",
+    "Age": 42,
+    "Breed1": 307,
+    "BreedName": "Malaysian Local Mixed (Kampung Dog)",
+    "Gender": 1,
+    "MaturitySize": 2,
+    "FurLength": 1,
+    "Vaccinated": 1,
+    "Dewormed": 2,
+    "Sterilized": 2,
+    "Health": 1,
+    "Quantity": 1,
+    "Fee": 50.0,
+    "State": 41324,
+    "StateName": "Melaka",
+    "PhotoAmt": 3,
+    "VideoAmt": 0,
+    "Description": "Kopi is a coffee-coloured kampung dog from Melaka who greets everyone with a wagging tail. Vaccinated, but still needs deworming and neutering.",
+    "DescriptionBM": "Kopi ialah anjing kampung berwarna kopi dari Melaka yang menyambut semua orang dengan ekor yang bergoyang. Sudah divaksin, tetapi masih perlukan rawatan cacing dan dikembiri.",
+    "is_solo_rescuer": false,
+    "is_synthetic": true,
+    "image_path": "/static/pets/dog_kampung_tan.jpg",
+    "p_long_stay": 0.6889,
+    "expected_days": 113.2,
+    "care_plan": {
+      "total_care_rm": 485.0,
+      "funded_days": 57,
+      "urgency_score": 46.4,
+      "items": [
+        {
+          "code": "deworm",
+          "label": "Deworming & Parasite Care",
+          "rm": 20.0,
+          "label_bm": "Rawatan Cacing & Parasit"
+        },
+        {
+          "code": "sterilize",
+          "label": "Spay / Neuter Surgery",
+          "rm": 180.0,
+          "label_bm": "Pembedahan Kembiri / Mandul"
+        },
+        {
+          "code": "food_board",
+          "label": "57-Day Food & Shelter Care",
+          "rm": 285.0,
+          "label_bm": "Makanan & Penjagaan Tempat Perlindungan 57 Hari"
+        }
+      ],
+      "micro_tiers": [
+        {
+          "tier": "Meal Boost",
+          "rm": 15,
+          "impact": "Provides 3 days of nutritious food",
+          "tier_bm": "Bantuan Makanan"
+        },
+        {
+          "tier": "Care Bundle",
+          "rm": 75,
+          "impact": "Deworming & Parasite Care contribution",
+          "tier_bm": "Pakej Penjagaan"
+        },
+        {
+          "tier": "Full Care Sponsor",
+          "rm": 485,
+          "impact": "Covers all 3 itemized care needs",
+          "tier_bm": "Penaja Penjagaan Penuh"
+        }
+      ],
+      "nudges": [],
+      "nudges_bm": []
+    }
+  },
+  {
+    "PetID": "synthetic-12",
+    "Name": "Belang",
+    "Type": 1,
+    "Species": "Dog",
+    "Age": 18,
+    "Breed1": 307,
+    "BreedName": "Malaysian Local Mixed (Brindle Kampung Dog)",
+    "Gender": 2,
+    "MaturitySize": 2,
+    "FurLength": 1,
+    "Vaccinated": 2,
+    "Dewormed": 1,
+    "Sterilized": 2,
+    "Health": 1,
+    "Quantity": 1,
+    "Fee": 0.0,
+    "State": 41332,
+    "StateName": "Negeri Sembilan",
+    "PhotoAmt": 2,
+    "VideoAmt": 0,
+    "Description": "Belang is an energetic brindle girl rescued near Seremban. She knows sit, loves fetch, and needs her vaccination and spay before adoption.",
+    "DescriptionBM": "Belang ialah anjing betina belang yang cergas, diselamatkan berhampiran Seremban. Dia tahu arahan duduk, suka bermain kejar bola, dan perlukan vaksin serta dimandulkan sebelum diambil.",
+    "is_solo_rescuer": true,
+    "is_synthetic": true,
+    "image_path": "/static/pets/dog_brindle.jpg",
+    "p_long_stay": 0.5711,
+    "expected_days": 106.4,
+    "care_plan": {
+      "total_care_rm": 510.0,
+      "funded_days": 53,
+      "urgency_score": 45.6,
+      "items": [
+        {
+          "code": "vaccine",
+          "label": "Core Vaccination",
+          "rm": 65.0,
+          "label_bm": "Vaksinasi Asas"
+        },
+        {
+          "code": "sterilize",
+          "label": "Spay / Neuter Surgery",
+          "rm": 180.0,
+          "label_bm": "Pembedahan Kembiri / Mandul"
+        },
+        {
+          "code": "food_board",
+          "label": "53-Day Food & Shelter Care",
+          "rm": 265.0,
+          "label_bm": "Makanan & Penjagaan Tempat Perlindungan 53 Hari"
+        }
+      ],
+      "micro_tiers": [
+        {
+          "tier": "Meal Boost",
+          "rm": 15,
+          "impact": "Provides 3 days of nutritious food",
+          "tier_bm": "Bantuan Makanan"
+        },
+        {
+          "tier": "Care Bundle",
+          "rm": 75,
+          "impact": "Core Vaccination contribution",
+          "tier_bm": "Pakej Penjagaan"
+        },
+        {
+          "tier": "Full Care Sponsor",
+          "rm": 510,
+          "impact": "Covers all 3 itemized care needs",
+          "tier_bm": "Penaja Penjagaan Penuh"
+        }
+      ],
+      "nudges": [
+        "Solo Rescuer Boost enabled: individual rescuers face 43.7% long-stay rates vs 28.0% overall."
+      ],
+      "nudges_bm": [
+        "Galakan Penyelamat Individu diaktifkan: penyelamat individu menghadapi kadar tinggal lama 43.7% berbanding 28.0% keseluruhan."
+      ]
+    }
+  },
+  {
+    "PetID": "synthetic-03",
+    "Name": "Boba",
+    "Type": 1,
+    "Species": "Dog",
+    "Age": 3,
+    "Breed1": 307,
+    "BreedName": "Malaysian Local Mixed (Kampung Dog)",
+    "Gender": 2,
+    "MaturitySize": 1,
+    "FurLength": 1,
+    "Vaccinated": 2,
+    "Dewormed": 2,
+    "Sterilized": 3,
+    "Health": 1,
+    "Quantity": 1,
+    "Fee": 0.0,
+    "State": 41327,
+    "StateName": "Pulau Pinang",
+    "PhotoAmt": 1,
+    "VideoAmt": 0,
+    "Description": "Boba is one of a rescued roadside litter in Penang. Playful, curious, and ready for her first vaccines and deworming before adoption.",
+    "DescriptionBM": "Boba ialah salah seekor anak anjing yang diselamatkan di tepi jalan di Pulau Pinang. Suka bermain, ingin tahu, dan sedia untuk vaksin pertama dan rawatan cacing sebelum diambil.",
+    "is_solo_rescuer": true,
+    "is_synthetic": true,
+    "image_path": "/static/pets/dog_puppy_brown.jpg",
+    "p_long_stay": 0.5501,
+    "expected_days": 89.8,
+    "care_plan": {
+      "total_care_rm": 310.0,
+      "funded_days": 45,
+      "urgency_score": 44.5,
+      "items": [
+        {
+          "code": "vaccine",
+          "label": "Core Vaccination",
+          "rm": 65.0,
+          "label_bm": "Vaksinasi Asas"
+        },
+        {
+          "code": "deworm",
+          "label": "Deworming & Parasite Care",
+          "rm": 20.0,
+          "label_bm": "Rawatan Cacing & Parasit"
+        },
+        {
+          "code": "food_board",
+          "label": "45-Day Food & Shelter Care",
+          "rm": 225.0,
+          "label_bm": "Makanan & Penjagaan Tempat Perlindungan 45 Hari"
+        }
+      ],
+      "micro_tiers": [
+        {
+          "tier": "Meal Boost",
+          "rm": 15,
+          "impact": "Provides 3 days of nutritious food",
+          "tier_bm": "Bantuan Makanan"
+        },
+        {
+          "tier": "Care Bundle",
+          "rm": 75,
+          "impact": "Core Vaccination contribution",
+          "tier_bm": "Pakej Penjagaan"
+        },
+        {
+          "tier": "Full Care Sponsor",
+          "rm": 310,
+          "impact": "Covers all 3 itemized care needs",
+          "tier_bm": "Penaja Penjagaan Penuh"
+        }
+      ],
+      "nudges": [
+        "Add 2-3 additional photos (face close-up + full-body) to boost adopter clicks.",
+        "Verify 'Not Sure' medical fields — verified medical status improves donor trust.",
+        "Solo Rescuer Boost enabled: individual rescuers face 43.7% long-stay rates vs 28.0% overall."
+      ],
+      "nudges_bm": [
+        "Tambah 2-3 gambar lagi (gambar dekat wajah + seluruh badan) untuk menarik lebih ramai bakal pengangkat.",
+        "Sahkan medan perubatan 'Tidak Pasti' - status perubatan yang disahkan meningkatkan kepercayaan penderma.",
+        "Galakan Penyelamat Individu diaktifkan: penyelamat individu menghadapi kadar tinggal lama 43.7% berbanding 28.0% keseluruhan."
+      ]
+    }
+  },
+  {
+    "PetID": "synthetic-21",
+    "Name": "Pandan",
+    "Type": 1,
+    "Species": "Dog",
+    "Age": 60,
+    "Breed1": 307,
+    "BreedName": "Malaysian Local Mixed (Kampung Dog)",
+    "Gender": 2,
+    "MaturitySize": 2,
+    "FurLength": 1,
+    "Vaccinated": 1,
+    "Dewormed": 1,
+    "Sterilized": 2,
+    "Health": 1,
+    "Quantity": 1,
+    "Fee": 0.0,
+    "State": 41326,
+    "StateName": "Selangor",
+    "PhotoAmt": 3,
+    "VideoAmt": 0,
+    "Description": "Pandan is a tan kampung girl who has waited a long time at a Selangor shelter. Calm, house-trained, and wonderful with children.",
+    "DescriptionBM": "Pandan ialah anjing kampung betina berwarna sawo matang yang telah lama menunggu di pusat perlindungan Selangor. Tenang, terlatih di rumah, dan sangat baik dengan kanak-kanak.",
+    "is_solo_rescuer": false,
+    "is_synthetic": true,
+    "image_path": "/static/pets/dog_kampung_tan.jpg",
+    "p_long_stay": 0.6482,
+    "expected_days": 109.3,
+    "care_plan": {
+      "total_care_rm": 545.0,
+      "funded_days": 55,
+      "urgency_score": 44.4,
+      "items": [
+        {
+          "code": "sterilize",
+          "label": "Spay / Neuter Surgery",
+          "rm": 180.0,
+          "label_bm": "Pembedahan Kembiri / Mandul"
+        },
+        {
+          "code": "senior",
+          "label": "Senior Wellness Checkup",
+          "rm": 90.0,
+          "label_bm": "Pemeriksaan Kesihatan Haiwan Warga Emas"
+        },
+        {
+          "code": "food_board",
+          "label": "55-Day Food & Shelter Care",
+          "rm": 275.0,
+          "label_bm": "Makanan & Penjagaan Tempat Perlindungan 55 Hari"
+        }
+      ],
+      "micro_tiers": [
+        {
+          "tier": "Meal Boost",
+          "rm": 15,
+          "impact": "Provides 3 days of nutritious food",
+          "tier_bm": "Bantuan Makanan"
+        },
+        {
+          "tier": "Care Bundle",
+          "rm": 75,
+          "impact": "Spay / Neuter Surgery contribution",
+          "tier_bm": "Pakej Penjagaan"
+        },
+        {
+          "tier": "Full Care Sponsor",
+          "rm": 545,
+          "impact": "Covers all 3 itemized care needs",
+          "tier_bm": "Penaja Penjagaan Penuh"
+        }
+      ],
+      "nudges": [],
+      "nudges_bm": []
+    }
+  },
+  {
+    "PetID": "synthetic-15",
+    "Name": "Milo",
+    "Type": 1,
+    "Species": "Dog",
+    "Age": 4,
+    "Breed1": 307,
+    "BreedName": "Malaysian Local Mixed (Kampung Dog)",
+    "Gender": 1,
+    "MaturitySize": 1,
+    "FurLength": 1,
+    "Vaccinated": 2,
+    "Dewormed": 2,
+    "Sterilized": 3,
+    "Health": 1,
+    "Quantity": 1,
+    "Fee": 0.0,
+    "State": 41361,
+    "StateName": "Terengganu",
+    "PhotoAmt": 2,
+    "VideoAmt": 0,
+    "Description": "Milo is a brown puppy rescued with his siblings from a drain in Kuala Terengganu. Bouncy, curious and good with other dogs.",
+    "DescriptionBM": "Milo ialah anak anjing coklat yang diselamatkan bersama adik-beradiknya dari longkang di Kuala Terengganu. Cergas, ingin tahu dan baik dengan anjing lain.",
+    "is_solo_rescuer": true,
+    "is_synthetic": true,
+    "image_path": "/static/pets/dog_puppy_brown.jpg",
+    "p_long_stay": 0.5391,
+    "expected_days": 89.7,
+    "care_plan": {
+      "total_care_rm": 310.0,
+      "funded_days": 45,
+      "urgency_score": 44.0,
+      "items": [
+        {
+          "code": "vaccine",
+          "label": "Core Vaccination",
+          "rm": 65.0,
+          "label_bm": "Vaksinasi Asas"
+        },
+        {
+          "code": "deworm",
+          "label": "Deworming & Parasite Care",
+          "rm": 20.0,
+          "label_bm": "Rawatan Cacing & Parasit"
+        },
+        {
+          "code": "food_board",
+          "label": "45-Day Food & Shelter Care",
+          "rm": 225.0,
+          "label_bm": "Makanan & Penjagaan Tempat Perlindungan 45 Hari"
+        }
+      ],
+      "micro_tiers": [
+        {
+          "tier": "Meal Boost",
+          "rm": 15,
+          "impact": "Provides 3 days of nutritious food",
+          "tier_bm": "Bantuan Makanan"
+        },
+        {
+          "tier": "Care Bundle",
+          "rm": 75,
+          "impact": "Core Vaccination contribution",
+          "tier_bm": "Pakej Penjagaan"
+        },
+        {
+          "tier": "Full Care Sponsor",
+          "rm": 310,
+          "impact": "Covers all 3 itemized care needs",
+          "tier_bm": "Penaja Penjagaan Penuh"
+        }
+      ],
+      "nudges": [
+        "Verify 'Not Sure' medical fields — verified medical status improves donor trust.",
+        "Solo Rescuer Boost enabled: individual rescuers face 43.7% long-stay rates vs 28.0% overall."
+      ],
+      "nudges_bm": [
+        "Sahkan medan perubatan 'Tidak Pasti' - status perubatan yang disahkan meningkatkan kepercayaan penderma.",
+        "Galakan Penyelamat Individu diaktifkan: penyelamat individu menghadapi kadar tinggal lama 43.7% berbanding 28.0% keseluruhan."
+      ]
+    }
+  },
+  {
+    "PetID": "synthetic-27",
+    "Name": "Tompok",
+    "Type": 2,
+    "Species": "Cat",
+    "Age": 60,
+    "Breed1": 266,
+    "BreedName": "Domestic Short Hair (Calico)",
+    "Gender": 2,
+    "MaturitySize": 2,
+    "FurLength": 1,
+    "Vaccinated": 3,
+    "Dewormed": 1,
+    "Sterilized": 2,
+    "Health": 1,
+    "Quantity": 1,
+    "Fee": 0.0,
+    "State": 41332,
+    "StateName": "Negeri Sembilan",
+    "PhotoAmt": 2,
+    "VideoAmt": 0,
+    "Description": "Tompok is a calm calico senior from Seremban whose vaccine history is unknown. She enjoys sunny spots and gentle brushing.",
+    "DescriptionBM": "Tompok ialah kucing calico warga emas yang tenang dari Seremban, sejarah vaksinnya tidak diketahui. Dia suka tempat yang cerah dan diberus dengan lembut.",
+    "is_solo_rescuer": true,
+    "is_synthetic": true,
+    "image_path": "/static/pets/cat_calico.jpg",
+    "p_long_stay": 0.5087,
+    "expected_days": 94.4,
+    "care_plan": {
+      "total_care_rm": 374.0,
+      "funded_days": 47,
+      "urgency_score": 42.4,
+      "items": [
+        {
+          "code": "sterilize",
+          "label": "Spay / Neuter Surgery",
+          "rm": 120.0,
+          "label_bm": "Pembedahan Kembiri / Mandul"
+        },
+        {
+          "code": "senior",
+          "label": "Senior Wellness Checkup",
+          "rm": 90.0,
+          "label_bm": "Pemeriksaan Kesihatan Haiwan Warga Emas"
+        },
+        {
+          "code": "food_board",
+          "label": "47-Day Food & Shelter Care",
+          "rm": 164.0,
+          "label_bm": "Makanan & Penjagaan Tempat Perlindungan 47 Hari"
+        }
+      ],
+      "micro_tiers": [
+        {
+          "tier": "Meal Boost",
+          "rm": 15,
+          "impact": "Provides 4 days of nutritious food",
+          "tier_bm": "Bantuan Makanan"
+        },
+        {
+          "tier": "Care Bundle",
+          "rm": 75,
+          "impact": "Spay / Neuter Surgery contribution",
+          "tier_bm": "Pakej Penjagaan"
+        },
+        {
+          "tier": "Full Care Sponsor",
+          "rm": 375,
+          "impact": "Covers all 3 itemized care needs",
+          "tier_bm": "Penaja Penjagaan Penuh"
+        }
+      ],
+      "nudges": [
+        "Verify 'Not Sure' medical fields — verified medical status improves donor trust.",
+        "Solo Rescuer Boost enabled: individual rescuers face 43.7% long-stay rates vs 28.0% overall."
+      ],
+      "nudges_bm": [
+        "Sahkan medan perubatan 'Tidak Pasti' - status perubatan yang disahkan meningkatkan kepercayaan penderma.",
+        "Galakan Penyelamat Individu diaktifkan: penyelamat individu menghadapi kadar tinggal lama 43.7% berbanding 28.0% keseluruhan."
+      ]
+    }
+  },
+  {
+    "PetID": "synthetic-06",
+    "Name": "Oyen",
+    "Type": 2,
+    "Species": "Cat",
+    "Age": 14,
+    "Breed1": 266,
+    "BreedName": "Domestic Short Hair (Ginger Tabby)",
+    "Gender": 1,
+    "MaturitySize": 2,
+    "FurLength": 1,
+    "Vaccinated": 2,
+    "Dewormed": 2,
+    "Sterilized": 2,
+    "Health": 1,
+    "Quantity": 1,
+    "Fee": 0.0,
+    "State": 41326,
+    "StateName": "Selangor",
+    "PhotoAmt": 3,
+    "VideoAmt": 0,
+    "Description": "Oyen is a chatty ginger tabby rescued from a restaurant back lane in Petaling Jaya. Loves chin scratches and sunny windowsills. Needs vaccination, deworming and neutering.",
+    "DescriptionBM": "Oyen ialah kucing oren belang yang suka bersuara, diselamatkan dari lorong belakang restoran di Petaling Jaya. Suka diusap dagu dan duduk di tepi tingkap yang panas. Perlukan vaksin, rawatan cacing dan dikembiri.",
+    "is_solo_rescuer": true,
+    "is_synthetic": true,
+    "image_path": "/static/pets/cat_ginger_tabby.jpg",
+    "p_long_stay": 0.387,
+    "expected_days": 79.6,
+    "care_plan": {
+      "total_care_rm": 335.0,
+      "funded_days": 40,
+      "urgency_score": 42.3,
+      "items": [
+        {
+          "code": "vaccine",
+          "label": "Core Vaccination",
+          "rm": 55.0,
+          "label_bm": "Vaksinasi Asas"
+        },
+        {
+          "code": "deworm",
+          "label": "Deworming & Parasite Care",
+          "rm": 20.0,
+          "label_bm": "Rawatan Cacing & Parasit"
+        },
+        {
+          "code": "sterilize",
+          "label": "Spay / Neuter Surgery",
+          "rm": 120.0,
+          "label_bm": "Pembedahan Kembiri / Mandul"
+        },
+        {
+          "code": "food_board",
+          "label": "40-Day Food & Shelter Care",
+          "rm": 140.0,
+          "label_bm": "Makanan & Penjagaan Tempat Perlindungan 40 Hari"
+        }
+      ],
+      "micro_tiers": [
+        {
+          "tier": "Meal Boost",
+          "rm": 15,
+          "impact": "Provides 4 days of nutritious food",
+          "tier_bm": "Bantuan Makanan"
+        },
+        {
+          "tier": "Care Bundle",
+          "rm": 75,
+          "impact": "Core Vaccination contribution",
+          "tier_bm": "Pakej Penjagaan"
+        },
+        {
+          "tier": "Full Care Sponsor",
+          "rm": 335,
+          "impact": "Covers all 4 itemized care needs",
+          "tier_bm": "Penaja Penjagaan Penuh"
+        }
+      ],
+      "nudges": [
+        "Solo Rescuer Boost enabled: individual rescuers face 43.7% long-stay rates vs 28.0% overall."
+      ],
+      "nudges_bm": [
+        "Galakan Penyelamat Individu diaktifkan: penyelamat individu menghadapi kadar tinggal lama 43.7% berbanding 28.0% keseluruhan."
+      ]
+    }
+  },
+  {
+    "PetID": "synthetic-08",
+    "Name": "Tux",
+    "Type": 2,
+    "Species": "Cat",
+    "Age": 8,
+    "Breed1": 266,
+    "BreedName": "Domestic Short Hair (Tuxedo)",
+    "Gender": 1,
+    "MaturitySize": 1,
+    "FurLength": 1,
+    "Vaccinated": 2,
+    "Dewormed": 1,
+    "Sterilized": 2,
+    "Health": 1,
+    "Quantity": 1,
+    "Fee": 0.0,
+    "State": 41327,
+    "StateName": "Pulau Pinang",
+    "PhotoAmt": 2,
+    "VideoAmt": 0,
+    "Description": "Tux is a dapper tuxedo kitten found sheltering under a staircase in George Town. Confident, playful, and learning to use the litter tray.",
+    "DescriptionBM": "Tux ialah anak kucing tuxedo yang kemas, ditemui berlindung di bawah tangga di George Town. Yakin, suka bermain, dan sedang belajar menggunakan dulang pasir.",
+    "is_solo_rescuer": true,
+    "is_synthetic": true,
+    "image_path": "/static/pets/cat_tuxedo.jpg",
+    "p_long_stay": 0.4842,
+    "expected_days": 88.1,
+    "care_plan": {
+      "total_care_rm": 329.0,
+      "funded_days": 44,
+      "urgency_score": 41.2,
+      "items": [
+        {
+          "code": "vaccine",
+          "label": "Core Vaccination",
+          "rm": 55.0,
+          "label_bm": "Vaksinasi Asas"
+        },
+        {
+          "code": "sterilize",
+          "label": "Spay / Neuter Surgery",
+          "rm": 120.0,
+          "label_bm": "Pembedahan Kembiri / Mandul"
+        },
+        {
+          "code": "food_board",
+          "label": "44-Day Food & Shelter Care",
+          "rm": 154.0,
+          "label_bm": "Makanan & Penjagaan Tempat Perlindungan 44 Hari"
+        }
+      ],
+      "micro_tiers": [
+        {
+          "tier": "Meal Boost",
+          "rm": 15,
+          "impact": "Provides 4 days of nutritious food",
+          "tier_bm": "Bantuan Makanan"
+        },
+        {
+          "tier": "Care Bundle",
+          "rm": 75,
+          "impact": "Core Vaccination contribution",
+          "tier_bm": "Pakej Penjagaan"
+        },
+        {
+          "tier": "Full Care Sponsor",
+          "rm": 330,
+          "impact": "Covers all 3 itemized care needs",
+          "tier_bm": "Penaja Penjagaan Penuh"
+        }
+      ],
+      "nudges": [
+        "Solo Rescuer Boost enabled: individual rescuers face 43.7% long-stay rates vs 28.0% overall."
+      ],
+      "nudges_bm": [
+        "Galakan Penyelamat Individu diaktifkan: penyelamat individu menghadapi kadar tinggal lama 43.7% berbanding 28.0% keseluruhan."
+      ]
+    }
+  },
+  {
+    "PetID": "synthetic-26",
+    "Name": "Mango",
+    "Type": 2,
+    "Species": "Cat",
+    "Age": 26,
+    "Breed1": 266,
+    "BreedName": "Domestic Short Hair (Ginger Tabby)",
+    "Gender": 1,
+    "MaturitySize": 2,
+    "FurLength": 1,
+    "Vaccinated": 1,
+    "Dewormed": 2,
+    "Sterilized": 2,
+    "Health": 1,
+    "Quantity": 1,
+    "Fee": 0.0,
+    "State": 41324,
+    "StateName": "Melaka",
+    "PhotoAmt": 2,
+    "VideoAmt": 0,
+    "Description": "Mango is a ginger tabby boy from Melaka who loves cardboard boxes. Vaccinated, but still needs deworming and neutering.",
+    "DescriptionBM": "Mango ialah kucing jantan oren belang dari Melaka yang suka kotak kadbod. Sudah divaksin, tetapi masih perlukan rawatan cacing dan dikembiri.",
+    "is_solo_rescuer": true,
+    "is_synthetic": true,
+    "image_path": "/static/pets/cat_ginger_tabby.jpg",
+    "p_long_stay": 0.4696,
+    "expected_days": 94.3,
+    "care_plan": {
+      "total_care_rm": 304.0,
+      "funded_days": 47,
+      "urgency_score": 40.5,
+      "items": [
+        {
+          "code": "deworm",
+          "label": "Deworming & Parasite Care",
+          "rm": 20.0,
+          "label_bm": "Rawatan Cacing & Parasit"
+        },
+        {
+          "code": "sterilize",
+          "label": "Spay / Neuter Surgery",
+          "rm": 120.0,
+          "label_bm": "Pembedahan Kembiri / Mandul"
+        },
+        {
+          "code": "food_board",
+          "label": "47-Day Food & Shelter Care",
+          "rm": 164.0,
+          "label_bm": "Makanan & Penjagaan Tempat Perlindungan 47 Hari"
+        }
+      ],
+      "micro_tiers": [
+        {
+          "tier": "Meal Boost",
+          "rm": 15,
+          "impact": "Provides 4 days of nutritious food",
+          "tier_bm": "Bantuan Makanan"
+        },
+        {
+          "tier": "Care Bundle",
+          "rm": 75,
+          "impact": "Deworming & Parasite Care contribution",
+          "tier_bm": "Pakej Penjagaan"
+        },
+        {
+          "tier": "Full Care Sponsor",
+          "rm": 305,
+          "impact": "Covers all 3 itemized care needs",
+          "tier_bm": "Penaja Penjagaan Penuh"
+        }
+      ],
+      "nudges": [
+        "Solo Rescuer Boost enabled: individual rescuers face 43.7% long-stay rates vs 28.0% overall."
+      ],
+      "nudges_bm": [
+        "Galakan Penyelamat Individu diaktifkan: penyelamat individu menghadapi kadar tinggal lama 43.7% berbanding 28.0% keseluruhan."
+      ]
+    }
+  },
+  {
+    "PetID": "synthetic-29",
+    "Name": "Asap",
+    "Type": 2,
+    "Species": "Cat",
+    "Age": 40,
+    "Breed1": 266,
+    "BreedName": "Domestic Short Hair (Grey Tabby)",
+    "Gender": 1,
+    "MaturitySize": 2,
+    "FurLength": 1,
+    "Vaccinated": 2,
+    "Dewormed": 2,
+    "Sterilized": 1,
+    "Health": 1,
+    "Quantity": 1,
+    "Fee": 0.0,
+    "State": 41336,
+    "StateName": "Johor",
+    "PhotoAmt": 2,
+    "VideoAmt": 0,
+    "Description": "Asap is a grey tabby rescued from a flooded area in Johor. Neutered, but still needs vaccination and deworming.",
+    "DescriptionBM": "Asap ialah kucing kelabu belang yang diselamatkan dari kawasan banjir di Johor. Sudah dikembiri, tetapi masih perlukan vaksin dan rawatan cacing.",
+    "is_solo_rescuer": true,
+    "is_synthetic": true,
+    "image_path": "/static/pets/cat_grey_tabby.jpg",
+    "p_long_stay": 0.4538,
+    "expected_days": 82.1,
+    "care_plan": {
+      "total_care_rm": 219.0,
+      "funded_days": 41,
+      "urgency_score": 39.7,
+      "items": [
+        {
+          "code": "vaccine",
+          "label": "Core Vaccination",
+          "rm": 55.0,
+          "label_bm": "Vaksinasi Asas"
+        },
+        {
+          "code": "deworm",
+          "label": "Deworming & Parasite Care",
+          "rm": 20.0,
+          "label_bm": "Rawatan Cacing & Parasit"
+        },
+        {
+          "code": "food_board",
+          "label": "41-Day Food & Shelter Care",
+          "rm": 144.0,
+          "label_bm": "Makanan & Penjagaan Tempat Perlindungan 41 Hari"
+        }
+      ],
+      "micro_tiers": [
+        {
+          "tier": "Meal Boost",
+          "rm": 15,
+          "impact": "Provides 4 days of nutritious food",
+          "tier_bm": "Bantuan Makanan"
+        },
+        {
+          "tier": "Care Bundle",
+          "rm": 75,
+          "impact": "Core Vaccination contribution",
+          "tier_bm": "Pakej Penjagaan"
+        },
+        {
+          "tier": "Full Care Sponsor",
+          "rm": 220,
+          "impact": "Covers all 3 itemized care needs",
+          "tier_bm": "Penaja Penjagaan Penuh"
+        }
+      ],
+      "nudges": [
+        "Solo Rescuer Boost enabled: individual rescuers face 43.7% long-stay rates vs 28.0% overall."
+      ],
+      "nudges_bm": [
+        "Galakan Penyelamat Individu diaktifkan: penyelamat individu menghadapi kadar tinggal lama 43.7% berbanding 28.0% keseluruhan."
+      ]
+    }
+  },
+  {
+    "PetID": "synthetic-22",
+    "Name": "Bayang",
+    "Type": 1,
+    "Species": "Dog",
+    "Age": 26,
+    "Breed1": 307,
+    "BreedName": "Malaysian Local Mixed (Kampung Dog)",
+    "Gender": 1,
+    "MaturitySize": 2,
+    "FurLength": 1,
+    "Vaccinated": 2,
+    "Dewormed": 1,
+    "Sterilized": 1,
+    "Health": 1,
+    "Quantity": 1,
+    "Fee": 0.0,
+    "State": 41401,
+    "StateName": "Kuala Lumpur",
+    "PhotoAmt": 2,
+    "VideoAmt": 0,
+    "Description": "Bayang is a shy black-and-tan boy rescued from a busy road in Kepong. He is learning that people can be kind and needs his vaccinations.",
+    "DescriptionBM": "Bayang ialah anjing jantan hitam dan sawo matang yang pemalu, diselamatkan dari jalan sibuk di Kepong. Dia sedang belajar bahawa manusia boleh bersikap baik dan perlukan vaksin.",
+    "is_solo_rescuer": true,
+    "is_synthetic": true,
+    "image_path": "/static/pets/dog_black_tan.jpg",
+    "p_long_stay": 0.5322,
+    "expected_days": 96.4,
+    "care_plan": {
+      "total_care_rm": 305.0,
+      "funded_days": 48,
+      "urgency_score": 37.6,
+      "items": [
+        {
+          "code": "vaccine",
+          "label": "Core Vaccination",
+          "rm": 65.0,
+          "label_bm": "Vaksinasi Asas"
+        },
+        {
+          "code": "food_board",
+          "label": "48-Day Food & Shelter Care",
+          "rm": 240.0,
+          "label_bm": "Makanan & Penjagaan Tempat Perlindungan 48 Hari"
+        }
+      ],
+      "micro_tiers": [
+        {
+          "tier": "Meal Boost",
+          "rm": 15,
+          "impact": "Provides 3 days of nutritious food",
+          "tier_bm": "Bantuan Makanan"
+        },
+        {
+          "tier": "Care Bundle",
+          "rm": 75,
+          "impact": "Core Vaccination contribution",
+          "tier_bm": "Pakej Penjagaan"
+        },
+        {
+          "tier": "Full Care Sponsor",
+          "rm": 305,
+          "impact": "Covers all 2 itemized care needs",
+          "tier_bm": "Penaja Penjagaan Penuh"
+        }
+      ],
+      "nudges": [
+        "Solo Rescuer Boost enabled: individual rescuers face 43.7% long-stay rates vs 28.0% overall."
+      ],
+      "nudges_bm": [
+        "Galakan Penyelamat Individu diaktifkan: penyelamat individu menghadapi kadar tinggal lama 43.7% berbanding 28.0% keseluruhan."
+      ]
+    }
+  },
+  {
+    "PetID": "synthetic-04",
+    "Name": "Salji",
+    "Type": 1,
+    "Species": "Dog",
+    "Age": 108,
+    "Breed1": 307,
+    "BreedName": "Malaysian Local Mixed (Kampung Dog)",
+    "Gender": 2,
+    "MaturitySize": 2,
+    "FurLength": 2,
+    "Vaccinated": 1,
+    "Dewormed": 1,
+    "Sterilized": 1,
+    "Health": 1,
+    "Quantity": 1,
+    "Fee": 0.0,
+    "State": 41401,
+    "StateName": "Kuala Lumpur",
+    "PhotoAmt": 4,
+    "VideoAmt": 0,
+    "Description": "Salji is a sweet senior girl surrendered when her family moved overseas. Fully vaccinated and spayed, she loves naps in the sun and slow evening walks.",
+    "DescriptionBM": "Salji ialah anjing warga emas yang comel, diserahkan apabila keluarganya berpindah ke luar negara. Sudah divaksin dan dimandulkan sepenuhnya, dia suka tidur di bawah cahaya matahari dan berjalan perlahan pada waktu petang.",
+    "is_solo_rescuer": false,
+    "is_synthetic": true,
+    "image_path": "/static/pets/dog_white_senior.jpg",
+    "p_long_stay": 0.6258,
+    "expected_days": 113.5,
+    "care_plan": {
+      "total_care_rm": 375.0,
+      "funded_days": 57,
+      "urgency_score": 37.3,
+      "items": [
+        {
+          "code": "senior",
+          "label": "Senior Wellness Checkup",
+          "rm": 90.0,
+          "label_bm": "Pemeriksaan Kesihatan Haiwan Warga Emas"
+        },
+        {
+          "code": "food_board",
+          "label": "57-Day Food & Shelter Care",
+          "rm": 285.0,
+          "label_bm": "Makanan & Penjagaan Tempat Perlindungan 57 Hari"
+        }
+      ],
+      "micro_tiers": [
+        {
+          "tier": "Meal Boost",
+          "rm": 15,
+          "impact": "Provides 3 days of nutritious food",
+          "tier_bm": "Bantuan Makanan"
+        },
+        {
+          "tier": "Care Bundle",
+          "rm": 75,
+          "impact": "Senior Wellness Checkup contribution",
+          "tier_bm": "Pakej Penjagaan"
+        },
+        {
+          "tier": "Full Care Sponsor",
+          "rm": 375,
+          "impact": "Covers all 2 itemized care needs",
+          "tier_bm": "Penaja Penjagaan Penuh"
+        }
+      ],
+      "nudges": [],
+      "nudges_bm": []
+    }
+  },
+  {
+    "PetID": "synthetic-30",
+    "Name": "Peach",
+    "Type": 2,
+    "Species": "Cat",
+    "Age": 4,
+    "Breed1": 266,
+    "BreedName": "Domestic Short Hair (Orange and White)",
+    "Gender": 2,
+    "MaturitySize": 1,
+    "FurLength": 1,
+    "Vaccinated": 2,
+    "Dewormed": 2,
+    "Sterilized": 3,
+    "Health": 1,
+    "Quantity": 1,
+    "Fee": 0.0,
+    "State": 41401,
+    "StateName": "Kuala Lumpur",
+    "PhotoAmt": 2,
+    "VideoAmt": 0,
+    "Description": "Peach is a playful orange-and-white kitten from a Kuala Lumpur flat corridor. Loves chasing strings and needs her first vaccines.",
+    "DescriptionBM": "Peach ialah anak kucing oren dan putih yang suka bermain dari koridor pangsapuri di Kuala Lumpur. Suka mengejar tali dan perlukan vaksin pertama.",
+    "is_solo_rescuer": true,
+    "is_synthetic": true,
+    "image_path": "/static/pets/cat_kitten_orange.jpg",
+    "p_long_stay": 0.3904,
+    "expected_days": 76.3,
+    "care_plan": {
+      "total_care_rm": 208.0,
+      "funded_days": 38,
+      "urgency_score": 36.5,
+      "items": [
+        {
+          "code": "vaccine",
+          "label": "Core Vaccination",
+          "rm": 55.0,
+          "label_bm": "Vaksinasi Asas"
+        },
+        {
+          "code": "deworm",
+          "label": "Deworming & Parasite Care",
+          "rm": 20.0,
+          "label_bm": "Rawatan Cacing & Parasit"
+        },
+        {
+          "code": "food_board",
+          "label": "38-Day Food & Shelter Care",
+          "rm": 133.0,
+          "label_bm": "Makanan & Penjagaan Tempat Perlindungan 38 Hari"
+        }
+      ],
+      "micro_tiers": [
+        {
+          "tier": "Meal Boost",
+          "rm": 15,
+          "impact": "Provides 4 days of nutritious food",
+          "tier_bm": "Bantuan Makanan"
+        },
+        {
+          "tier": "Care Bundle",
+          "rm": 75,
+          "impact": "Core Vaccination contribution",
+          "tier_bm": "Pakej Penjagaan"
+        },
+        {
+          "tier": "Full Care Sponsor",
+          "rm": 210,
+          "impact": "Covers all 3 itemized care needs",
+          "tier_bm": "Penaja Penjagaan Penuh"
+        }
+      ],
+      "nudges": [
+        "Verify 'Not Sure' medical fields — verified medical status improves donor trust.",
+        "Solo Rescuer Boost enabled: individual rescuers face 43.7% long-stay rates vs 28.0% overall."
+      ],
+      "nudges_bm": [
+        "Sahkan medan perubatan 'Tidak Pasti' - status perubatan yang disahkan meningkatkan kepercayaan penderma.",
+        "Galakan Penyelamat Individu diaktifkan: penyelamat individu menghadapi kadar tinggal lama 43.7% berbanding 28.0% keseluruhan."
+      ]
+    }
+  },
+  {
+    "PetID": "synthetic-28",
+    "Name": "Putih",
+    "Type": 2,
+    "Species": "Cat",
+    "Age": 12,
+    "Breed1": 266,
+    "BreedName": "Domestic Short Hair (Tuxedo)",
+    "Gender": 2,
+    "MaturitySize": 1,
+    "FurLength": 1,
+    "Vaccinated": 2,
+    "Dewormed": 1,
+    "Sterilized": 2,
+    "Health": 1,
+    "Quantity": 1,
+    "Fee": 0.0,
+    "State": 41335,
+    "StateName": "Pahang",
+    "PhotoAmt": 3,
+    "VideoAmt": 0,
+    "Description": "Putih is a young tuxedo girl from Kuantan who purrs the moment she is petted. Needs vaccination and spaying.",
+    "DescriptionBM": "Putih ialah kucing tuxedo betina muda dari Kuantan yang berdengkur sebaik sahaja dibelai. Perlukan vaksin dan dimandulkan.",
+    "is_solo_rescuer": false,
+    "is_synthetic": true,
+    "image_path": "/static/pets/cat_tuxedo.jpg",
+    "p_long_stay": 0.4213,
+    "expected_days": 77.3,
+    "care_plan": {
+      "total_care_rm": 311.0,
+      "funded_days": 39,
+      "urgency_score": 33.1,
+      "items": [
+        {
+          "code": "vaccine",
+          "label": "Core Vaccination",
+          "rm": 55.0,
+          "label_bm": "Vaksinasi Asas"
+        },
+        {
+          "code": "sterilize",
+          "label": "Spay / Neuter Surgery",
+          "rm": 120.0,
+          "label_bm": "Pembedahan Kembiri / Mandul"
+        },
+        {
+          "code": "food_board",
+          "label": "39-Day Food & Shelter Care",
+          "rm": 136.0,
+          "label_bm": "Makanan & Penjagaan Tempat Perlindungan 39 Hari"
+        }
+      ],
+      "micro_tiers": [
+        {
+          "tier": "Meal Boost",
+          "rm": 15,
+          "impact": "Provides 4 days of nutritious food",
+          "tier_bm": "Bantuan Makanan"
+        },
+        {
+          "tier": "Care Bundle",
+          "rm": 75,
+          "impact": "Core Vaccination contribution",
+          "tier_bm": "Pakej Penjagaan"
+        },
+        {
+          "tier": "Full Care Sponsor",
+          "rm": 310,
+          "impact": "Covers all 3 itemized care needs",
+          "tier_bm": "Penaja Penjagaan Penuh"
+        }
+      ],
+      "nudges": [],
+      "nudges_bm": []
+    }
+  },
+  {
+    "PetID": "synthetic-17",
+    "Name": "Susu",
+    "Type": 2,
+    "Species": "Cat",
+    "Age": 48,
+    "Breed1": 265,
+    "BreedName": "Domestic Medium Hair (Calico)",
+    "Gender": 2,
+    "MaturitySize": 2,
+    "FurLength": 2,
+    "Vaccinated": 1,
+    "Dewormed": 1,
+    "Sterilized": 1,
+    "Health": 1,
+    "Quantity": 1,
+    "Fee": 0.0,
+    "State": 41326,
+    "StateName": "Selangor",
+    "PhotoAmt": 4,
+    "VideoAmt": 0,
+    "Description": "Susu is a fluffy calico adult who is fully vaccinated and spayed. She enjoys brushing and quiet company, ideal for a calm household.",
+    "DescriptionBM": "Susu ialah kucing calico dewasa berbulu lebat yang telah divaksin dan dimandulkan sepenuhnya. Dia suka diberus dan teman yang tenang, sesuai untuk rumah yang damai.",
+    "is_solo_rescuer": false,
+    "is_synthetic": true,
+    "image_path": "/static/pets/cat_calico.jpg",
+    "p_long_stay": 0.478,
+    "expected_days": 83.5,
+    "care_plan": {
+      "total_care_rm": 237.0,
+      "funded_days": 42,
+      "urgency_score": 29.9,
+      "items": [
+        {
+          "code": "senior",
+          "label": "Senior Wellness Checkup",
+          "rm": 90.0,
+          "label_bm": "Pemeriksaan Kesihatan Haiwan Warga Emas"
+        },
+        {
+          "code": "food_board",
+          "label": "42-Day Food & Shelter Care",
+          "rm": 147.0,
+          "label_bm": "Makanan & Penjagaan Tempat Perlindungan 42 Hari"
+        }
+      ],
+      "micro_tiers": [
+        {
+          "tier": "Meal Boost",
+          "rm": 15,
+          "impact": "Provides 4 days of nutritious food",
+          "tier_bm": "Bantuan Makanan"
+        },
+        {
+          "tier": "Care Bundle",
+          "rm": 75,
+          "impact": "Senior Wellness Checkup contribution",
+          "tier_bm": "Pakej Penjagaan"
+        },
+        {
+          "tier": "Full Care Sponsor",
+          "rm": 235,
+          "impact": "Covers all 2 itemized care needs",
+          "tier_bm": "Penaja Penjagaan Penuh"
+        }
+      ],
+      "nudges": [],
+      "nudges_bm": []
+    }
+  },
+  {
+    "PetID": "synthetic-16",
+    "Name": "Halia",
+    "Type": 2,
+    "Species": "Cat",
+    "Age": 30,
+    "Breed1": 266,
+    "BreedName": "Domestic Short Hair (Ginger Tabby)",
+    "Gender": 2,
+    "MaturitySize": 2,
+    "FurLength": 1,
+    "Vaccinated": 2,
+    "Dewormed": 1,
+    "Sterilized": 2,
+    "Health": 1,
+    "Quantity": 1,
+    "Fee": 0.0,
+    "State": 41336,
+    "StateName": "Johor",
+    "PhotoAmt": 2,
+    "VideoAmt": 0,
+    "Description": "Halia is a ginger tabby girl from a Johor Bahru community colony. Shy at first, then very affectionate. Needs vaccination and spaying.",
+    "DescriptionBM": "Halia ialah kucing betina oren belang dari koloni komuniti di Johor Bahru. Pemalu pada mulanya, kemudian sangat manja. Perlukan vaksin dan dimandulkan.",
+    "is_solo_rescuer": false,
+    "is_synthetic": true,
+    "image_path": "/static/pets/cat_ginger_tabby.jpg",
+    "p_long_stay": 0.3296,
+    "expected_days": 76.3,
+    "care_plan": {
+      "total_care_rm": 308.0,
+      "funded_days": 38,
+      "urgency_score": 28.5,
+      "items": [
+        {
+          "code": "vaccine",
+          "label": "Core Vaccination",
+          "rm": 55.0,
+          "label_bm": "Vaksinasi Asas"
+        },
+        {
+          "code": "sterilize",
+          "label": "Spay / Neuter Surgery",
+          "rm": 120.0,
+          "label_bm": "Pembedahan Kembiri / Mandul"
+        },
+        {
+          "code": "food_board",
+          "label": "38-Day Food & Shelter Care",
+          "rm": 133.0,
+          "label_bm": "Makanan & Penjagaan Tempat Perlindungan 38 Hari"
+        }
+      ],
+      "micro_tiers": [
+        {
+          "tier": "Meal Boost",
+          "rm": 15,
+          "impact": "Provides 4 days of nutritious food",
+          "tier_bm": "Bantuan Makanan"
+        },
+        {
+          "tier": "Care Bundle",
+          "rm": 75,
+          "impact": "Core Vaccination contribution",
+          "tier_bm": "Pakej Penjagaan"
+        },
+        {
+          "tier": "Full Care Sponsor",
+          "rm": 310,
+          "impact": "Covers all 3 itemized care needs",
+          "tier_bm": "Penaja Penjagaan Penuh"
+        }
+      ],
+      "nudges": [],
+      "nudges_bm": []
+    }
+  },
+  {
+    "PetID": "synthetic-07",
+    "Name": "Comel",
+    "Type": 2,
+    "Species": "Cat",
+    "Age": 20,
+    "Breed1": 266,
+    "BreedName": "Domestic Short Hair (Calico)",
+    "Gender": 2,
+    "MaturitySize": 2,
+    "FurLength": 1,
+    "Vaccinated": 1,
+    "Dewormed": 1,
+    "Sterilized": 2,
+    "Health": 1,
+    "Quantity": 1,
+    "Fee": 0.0,
+    "State": 41401,
+    "StateName": "Kuala Lumpur",
+    "PhotoAmt": 2,
+    "VideoAmt": 0,
+    "Description": "Comel is a gentle calico who came to the shelter with her sister. Vaccinated and dewormed, she is waiting for spaying and a quiet home with a sunny corner.",
+    "DescriptionBM": "Comel ialah kucing calico yang lembut, datang ke pusat perlindungan bersama adiknya. Sudah divaksin dan dirawat cacing, dia menunggu untuk dimandulkan dan rumah yang tenang dengan sudut yang cerah.",
+    "is_solo_rescuer": false,
+    "is_synthetic": true,
+    "image_path": "/static/pets/cat_calico.jpg",
+    "p_long_stay": 0.4173,
+    "expected_days": 82.1,
+    "care_plan": {
+      "total_care_rm": 264.0,
+      "funded_days": 41,
+      "urgency_score": 26.9,
+      "items": [
+        {
+          "code": "sterilize",
+          "label": "Spay / Neuter Surgery",
+          "rm": 120.0,
+          "label_bm": "Pembedahan Kembiri / Mandul"
+        },
+        {
+          "code": "food_board",
+          "label": "41-Day Food & Shelter Care",
+          "rm": 144.0,
+          "label_bm": "Makanan & Penjagaan Tempat Perlindungan 41 Hari"
+        }
+      ],
+      "micro_tiers": [
+        {
+          "tier": "Meal Boost",
+          "rm": 15,
+          "impact": "Provides 4 days of nutritious food",
+          "tier_bm": "Bantuan Makanan"
+        },
+        {
+          "tier": "Care Bundle",
+          "rm": 75,
+          "impact": "Spay / Neuter Surgery contribution",
+          "tier_bm": "Pakej Penjagaan"
+        },
+        {
+          "tier": "Full Care Sponsor",
+          "rm": 265,
+          "impact": "Covers all 2 itemized care needs",
+          "tier_bm": "Penaja Penjagaan Penuh"
+        }
+      ],
+      "nudges": [],
+      "nudges_bm": []
+    }
+  },
+  {
+    "PetID": "synthetic-10",
+    "Name": "Jingga",
+    "Type": 2,
+    "Species": "Cat",
+    "Age": 2,
+    "Breed1": 266,
+    "BreedName": "Domestic Short Hair (Orange and White)",
+    "Gender": 2,
+    "MaturitySize": 1,
+    "FurLength": 1,
+    "Vaccinated": 2,
+    "Dewormed": 2,
+    "Sterilized": 3,
+    "Health": 1,
+    "Quantity": 1,
+    "Fee": 0.0,
+    "State": 41342,
+    "StateName": "Sarawak",
+    "PhotoAmt": 2,
+    "VideoAmt": 0,
+    "Description": "Jingga is a tiny orange-and-white kitten rescued from a drain in Kuching. Bottle-fed by a solo rescuer, she purrs loudly and needs her first vaccines.",
+    "DescriptionBM": "Jingga ialah anak kucing oren dan putih yang kecil, diselamatkan dari longkang di Kuching. Diberi susu botol oleh penyelamat individu, dia berdengkur kuat dan perlukan vaksin pertama.",
+    "is_solo_rescuer": true,
+    "is_synthetic": true,
+    "image_path": "/static/pets/cat_kitten_orange.jpg",
+    "p_long_stay": 0.17,
+    "expected_days": 44.2,
+    "care_plan": {
+      "total_care_rm": 152.0,
+      "funded_days": 22,
+      "urgency_score": 25.5,
+      "items": [
+        {
+          "code": "vaccine",
+          "label": "Core Vaccination",
+          "rm": 55.0,
+          "label_bm": "Vaksinasi Asas"
+        },
+        {
+          "code": "deworm",
+          "label": "Deworming & Parasite Care",
+          "rm": 20.0,
+          "label_bm": "Rawatan Cacing & Parasit"
+        },
+        {
+          "code": "food_board",
+          "label": "22-Day Food & Shelter Care",
+          "rm": 77.0,
+          "label_bm": "Makanan & Penjagaan Tempat Perlindungan 22 Hari"
+        }
+      ],
+      "micro_tiers": [
+        {
+          "tier": "Meal Boost",
+          "rm": 15,
+          "impact": "Provides 4 days of nutritious food",
+          "tier_bm": "Bantuan Makanan"
+        },
+        {
+          "tier": "Care Bundle",
+          "rm": 55,
+          "impact": "Core Vaccination contribution",
+          "tier_bm": "Pakej Penjagaan"
+        },
+        {
+          "tier": "Full Care Sponsor",
+          "rm": 150,
+          "impact": "Covers all 3 itemized care needs",
+          "tier_bm": "Penaja Penjagaan Penuh"
+        }
+      ],
+      "nudges": [
+        "Verify 'Not Sure' medical fields — verified medical status improves donor trust.",
+        "Solo Rescuer Boost enabled: individual rescuers face 43.7% long-stay rates vs 28.0% overall."
+      ],
+      "nudges_bm": [
+        "Sahkan medan perubatan 'Tidak Pasti' - status perubatan yang disahkan meningkatkan kepercayaan penderma.",
+        "Galakan Penyelamat Individu diaktifkan: penyelamat individu menghadapi kadar tinggal lama 43.7% berbanding 28.0% keseluruhan."
+      ]
+    }
+  }
+]

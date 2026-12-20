@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FurFund AI — Smart Micro-Sponsorship Engine for PetFinder.my</title>
+<style>
+  :root {
+    --bg: #f8fafc; --card: #ffffff; --ink: #0f172a; --muted: #475569;
+    --accent: #0f766e; --warn: #d97706; --border: #e2e8f0; --blue: #1d4ed8;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.5; }
+  header { background: linear-gradient(135deg, #0f172a 0%, #0f766e 100%); color: #fff; padding: 1.4rem 1.5rem; }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 1rem; }
+  .header-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+  h1 { margin: 0; font-size: 1.55rem; }
+  .sub { margin: 0.25rem 0 0; opacity: 0.9; font-size: 0.92rem; }
+  .pill { display: inline-block; background: rgba(255,255,255,0.16); padding: 0.25rem 0.65rem; border-radius: 999px; font-size: 0.78rem; font-weight: 600; margin-left: 0.25rem; }
+  .tabs { display: flex; gap: 0.5rem; margin: 1.2rem 0; flex-wrap: wrap; }
+  .tab { border: 1px solid var(--border); background: var(--card); color: var(--ink); padding: 0.6rem 1.1rem; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.9rem; }
+  .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 1rem; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem; }
+  .badge { display: inline-block; padding: 0.18rem 0.55rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; }
+  .badge-high { background: #fee2e2; color: #b91c1c; }
+  .badge-med { background: #fef3c7; color: #b45309; }
+  .badge-low { background: #dcfce7; color: #15803d; }
+  .meta { font-size: 0.84rem; color: var(--muted); margin: 0.35rem 0 0.7rem; }
+  .items { font-size: 0.84rem; margin: 0.5rem 0; padding: 0.55rem 0.7rem; background: #f1f5f9; border-radius: 8px; }
+  .items div { display: flex; justify-content: space-between; gap: 0.6rem; padding: 0.12rem 0; }
+  .items div strong { white-space: nowrap; }
+  .pet-photo { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; margin-bottom: 0.6rem; background: #e2e8f0; display: block; }
+  .photo-credit { font-size: 0.7rem; color: var(--muted); margin: -0.4rem 0 0.5rem; }
+  .gap-badges { display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0.3rem 0 0.4rem; }
+  .gap { display: inline-block; padding: 0.12rem 0.5rem; border-radius: 999px; font-size: 0.72rem; font-weight: 600; background: #ffedd5; color: #9a3412; }
+  .gap-unknown { background: #f1f5f9; color: #475569; }
+  .gap-ok { background: #dcfce7; color: #166534; }
+  .synthetic-note { font-size: 0.8rem; color: var(--muted); margin: 0 0 0.8rem; }
+  .appeal { font-size: 0.84rem; color: #334155; margin: 0.4rem 0; }
+  .solo-tag { font-size: 0.72rem; color: #1d4ed8; font-weight: 600; }
+  .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.45rem; margin-top: 0.75rem; }
+  .tier-btn { border: 1px solid var(--accent); background: #fff; color: var(--accent); border-radius: 8px; padding: 0.45rem 0.3rem; cursor: pointer; font-weight: 700; font-size: 0.8rem; text-align: center; }
+  .tier-btn:hover { background: var(--accent); color: #fff; }
+  .guardian-bar { background: linear-gradient(90deg, #eff6ff, #ecfeff); border: 1px solid #93c5fd; border-radius: 12px; padding: 1rem 1.2rem; margin-bottom: 1rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.8rem; }
+  .btn-primary { background: var(--accent); color: #fff; border: none; border-radius: 8px; padding: 0.6rem 1.1rem; font-weight: 700; cursor: pointer; }
+  .btn-blue { background: var(--blue); color: #fff; border: none; border-radius: 8px; padding: 0.6rem 1.1rem; font-weight: 700; cursor: pointer; }
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.8rem; }
+  label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--muted); margin-bottom: 0.2rem; }
+  input, select, textarea { width: 100%; padding: 0.5rem; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.9rem; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0.85rem; margin-bottom: 1rem; }
+  .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 0.9rem; }
+  .kpi .val { font-size: 1.45rem; font-weight: 800; color: var(--accent); }
+  .kpi .lbl { font-size: 0.8rem; color: var(--muted); }
+  .nudge { font-size: 0.82rem; background: #fffbeb; border-left: 3px solid var(--warn); padding: 0.45rem 0.65rem; margin-top: 0.5rem; border-radius: 4px; }
+  pre { background: #0f172a; color: #e2e8f0; padding: 0.8rem; border-radius: 8px; overflow-x: auto; font-size: 0.78rem; }
+  .modal-bg { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.55); align-items: center; justify-content: center; padding: 1rem; z-index: 50; }
+  .modal-bg.open { display: flex; }
+  .modal { background: #fff; border-radius: 14px; max-width: 460px; width: 100%; padding: 1.3rem; }
+  .hp { position: absolute; left: -9999px; }
+  .lang-btn { border: 1px solid rgba(255,255,255,0.5); background: transparent; color: #fff; border-radius: 999px; padding: 0.1rem 0.55rem; cursor: pointer; font-weight: 700; font-size: 0.78rem; }
+  .lang-btn.active { background: #fff; color: #0f766e; }
+  .milestone-bar { background: #fff7ed; border: 1px solid #fed7aa; border-radius: 12px; padding: 0.8rem 1rem; margin-bottom: 1rem; font-size: 0.88rem; }
+  .milestone-bar .ms { display: inline-block; background: #fff; border: 1px solid #fdba74; border-radius: 8px; padding: 0.25rem 0.6rem; margin: 0.25rem 0.3rem 0 0; }
+  .slider-row { margin-bottom: 0.9rem; }
+  .slider-row .sv { float: right; font-weight: 700; color: var(--accent); }
+  input[type=range] { padding: 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+  th, td { text-align: left; padding: 0.5rem; border-bottom: 1px solid var(--border); }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap header-row">
+    <div>
+      <h1>FurFund AI &middot; PetFinder.my Smart Micro-Sponsorship Engine</h1>
+      <p class="sub">Zero-API-cost LightGBM care-need targeting &amp; digital fundraising for shelters and solo rescuers (MIT License)</p>
+    </div>
+    <div>
+      <span class="pill">CPU LightGBM &middot; 1.47 MB</span>
+      <span class="pill">$0.00 LLM API Cost</span>
+      <span class="pill">Sandbox Payments</span>
+      <span class="pill" id="lang-toggle" role="group" aria-label="Language">
+        <button id="lang-en" class="lang-btn active" onclick="setLang('en')">EN</button>
+        <button id="lang-bm" class="lang-btn" onclick="setLang('bm')">BM</button>
+      </span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="tabs">
+    <button class="tab active" data-i18n="tab_donor" onclick="switchTab('donor', this)">1. Donor Micro-Sponsorship Feed</button>
+    <button class="tab" data-i18n="tab_scorer" onclick="switchTab('scorer', this)">2. Score a Fresh Pet Listing (Live ML)</button>
+    <button class="tab" data-i18n="tab_roi" onclick="switchTab('roi', this)">3. Solo-Rescuer ROI Calculator</button>
+    <button class="tab" data-i18n="tab_dash" onclick="switchTab('dashboard', this)">4. Shelter Metrics, Anti-Abuse &amp; Unit Economics</button>
+  </div>
+
+  <section id="tab-donor" class="panel active">
+    <div class="milestone-bar" id="milestone-bar"></div>
+    <div class="guardian-bar">
+      <div>
+        <strong id="guardian-title">Premium Feature: PawGuardian Pass (RM 15/month)</strong>
+        <div id="guardian-desc" style="font-size:0.86rem;color:#334155;">Auto-funds the highest-urgency long-stay rescue in your state each month + verified digital Rescue Impact Certificate &amp; shelter digest.</div>
+      </div>
+      <button class="btn-blue" onclick="openCheckout('PAWGUARDIAN-MY', 'Highest-Urgency Rescue Pool', 'PawGuardian Monthly Pass', 15, true)">Join PawGuardian &middot; RM 15/mo</button>
+    </div>
+    <div style="display:flex;gap:0.75rem;align-items:center;margin-bottom:0.9rem;flex-wrap:wrap;">
+      <label style="margin:0;"><span id="species-label">Species:</span>
+        <select id="filter-species" onchange="loadPets()" style="width:auto;margin-left:0.3rem;">
+          <option value="">All Rescues</option>
+          <option value="Dog">Dogs</option>
+          <option value="Cat">Cats</option>
+        </select>
+      </label>
+      <span id="pet-count" style="font-size:0.85rem;color:var(--muted);">Loading synthetic demo rescue profiles...</span>
+    </div>
+    <p id="synthetic-note" class="synthetic-note"></p>
+    <div id="pet-grid" class="grid"></div>
+  </section>
+
+  <section id="tab-scorer" class="panel">
+    <div class="card">
+      <h2 style="margin-top:0;font-size:1.15rem;">Test Live CPU Inference on Any Fresh Pet Profile</h2>
+      <p style="font-size:0.88rem;color:var(--muted);margin-top:0;">Enter any new pet profile below. Our LightGBM models compute long-stay risk, expected stay days, an itemized RM care budget, and free profile-improvement nudges in ~10 ms.</p>
+      <form id="score-form" onsubmit="submitScore(event)">
+        <div class="form-grid">
+          <div><label>Pet Name</label><input name="Name" value="Kopi" required /></div>
+          <div><label>Species</label><select name="Type"><option value="1">Dog</option><option value="2">Cat</option></select></div>
+          <div><label>Age (months)</label><input type="number" name="Age" value="36" min="0" max="240" /></div>
+          <div><label>Breed Code (307=Mixed)</label><input type="number" name="Breed1" value="307" /></div>
+          <div><label>State</label>
+            <select name="State">
+              <option value="41326">Selangor</option><option value="41401">Kuala Lumpur</option>
+              <option value="41327">Pulau Pinang</option><option value="41336">Johor</option>
+              <option value="41330">Perak</option><option value="41345">Sabah</option>
+            </select>
+          </div>
+          <div><label>Vaccinated</label><select name="Vaccinated"><option value="2" selected>No</option><option value="1">Yes</option><option value="3">Not Sure</option></select></div>
+          <div><label>Dewormed</label><select name="Dewormed"><option value="2" selected>No</option><option value="1">Yes</option><option value="3">Not Sure</option></select></div>
+          <div><label>Sterilized</label><select name="Sterilized"><option value="2" selected>No</option><option value="1">Yes</option><option value="3">Not Sure</option></select></div>
+          <div><label>Health</label><select name="Health"><option value="1">Healthy</option><option value="2" selected>Minor Injury</option><option value="3">Serious Injury</option></select></div>
+          <div><label>Photos Uploaded</label><input type="number" name="PhotoAmt" value="0" min="0" max="30" /></div>
+          <div><label>Adoption Fee (RM)</label><input type="number" name="Fee" value="0" min="0" max="2000" /></div>
+          <div><label>Rescuer Type</label><select name="is_solo_rescuer"><option value="true" selected>Solo Individual Rescuer</option><option value="false">Established Shelter</option></select></div>
+        </div>
+        <div style="margin-top:0.8rem;">
+          <label>Profile Description</label>
+          <textarea name="Description" rows="3">Rescued stray near Subang Jaya with a minor paw injury. Very gentle and loyal, needs vaccination, deworming, and vet checkup before adoption.</textarea>
+        </div>
+        <div style="margin-top:0.9rem;">
+          <button type="submit" class="btn-primary">Run Live FurFund AI Scoring</button>
+        </div>
+      </form>
+      <div id="score-result" style="margin-top:1.1rem;"></div>
+    </div>
+  </section>
+
+  <section id="tab-roi" class="panel">
+    <div class="card">
+      <h2 style="margin-top:0;font-size:1.15rem;" data-i18n="roi_title">Solo-Rescuer ROI Calculator</h2>
+      <p style="font-size:0.88rem;color:var(--muted);margin-top:0;" data-i18n="roi_intro"></p>
+      <div class="grid" style="grid-template-columns: 1fr 1fr;">
+        <div>
+          <div class="slider-row"><label><span data-i18n="roi_intake">Pets taken in per month</span><span class="sv" id="roi-intake-v"></span></label><input type="range" id="roi-intake" min="0" max="30" step="1" value="4" oninput="calcRoi()"></div>
+          <div class="slider-row"><label><span data-i18n="roi_target">Average care target per pet (RM)</span><span class="sv" id="roi-target-v"></span></label><input type="range" id="roi-target" min="50" max="800" step="5" value="220" oninput="calcRoi()"></div>
+          <div class="slider-row"><label><span data-i18n="roi_rate">Care milestone funding rate (%)</span><span class="sv" id="roi-rate-v"></span></label><input type="range" id="roi-rate" min="0" max="100" step="1" value="40" oninput="calcRoi()"></div>
+          <div class="slider-row"><label><span data-i18n="roi_visitors">Monthly page visitors</span><span class="sv" id="roi-visitors-v"></span></label><input type="range" id="roi-visitors" min="0" max="5000" step="10" value="200" oninput="calcRoi()"></div>
+          <div class="slider-row"><label><span data-i18n="roi_conv">PawGuardian RM 15/mo conversion (%)</span><span class="sv" id="roi-conv-v"></span></label><input type="range" id="roi-conv" min="0" max="10" step="0.1" value="0.8" oninput="calcRoi()"></div>
+          <div class="slider-row"><label data-i18n="roi_hosting">Hosting plan</label>
+            <select id="roi-hosting" onchange="calcRoi()"><option value="0">$0 / month - free tier (Render / HF Spaces)</option><option value="5">$5 / month - micro-VPS</option></select>
+          </div>
+        </div>
+        <div>
+          <div id="roi-kpis" class="kpi-grid"></div>
+          <table id="roi-table"><tbody></tbody></table>
+          <p id="roi-note" style="font-size:0.8rem;color:var(--muted);"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-dashboard" class="panel">
+    <div id="kpi-row" class="kpi-grid"></div>
+    <div class="grid" style="grid-template-columns: 1fr 1fr;">
+      <div class="card">
+        <h3 style="margin-top:0;">Verified 5-Fold GroupKFold (RescuerID) Benchmarks</h3>
+        <table id="bench-table"><thead><tr><th>Model</th><th>ROC-AUC</th><th>PR-AUC</th><th>ECE</th></tr></thead><tbody></tbody></table>
+        <p style="font-size:0.8rem;color:var(--muted);margin-bottom:0;">Honest ablation: LightGBM (Tabular + Domain Text) beats TF-IDF SVD (0.7530 vs 0.7492) and cuts bundle size to 1.47 MB. Pawpularity tabular flags alone match mean baseline (RMSE 20.59).</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0;">Session Simulated Fundraising Ledger</h3>
+        <div id="ledger-summary" style="font-size:0.88rem;margin-bottom:0.6rem;"></div>
+        <table id="ledger-table"><thead><tr><th>Receipt</th><th>Pet / Pool</th><th>Gross</th><th>Net Shelter</th></tr></thead><tbody></tbody></table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="checkout-modal" class="modal-bg">
+  <div class="modal">
+    <h3 style="margin-top:0;">Simulated Sandbox Micro-Sponsorship</h3>
+    <p id="modal-desc" style="font-size:0.9rem;color:var(--muted);"></p>
+    <form onsubmit="submitDonation(event)">
+      <input type="text" id="hp-field" class="hp" tabindex="-1" autocomplete="off" />
+      <label>Your Display Name (for Impact Certificate)</label>
+      <input id="donor-name" value="Aisha from Selangor" required />
+      <div style="margin-top:0.8rem;font-size:0.8rem;background:#f1f5f9;padding:0.6rem;border-radius:8px;">
+        <strong>Sandbox Notice:</strong> No real payment is processed. Protected by IP rate limiting (30/min), bot honeypot, and idempotency key.
+      </div>
+      <div style="display:flex;gap:0.6rem;justify-content:flex-end;margin-top:1rem;">
+        <button type="button" class="tab" onclick="closeCheckout()">Cancel</button>
+        <button type="submit" class="btn-primary">Confirm Sandbox Pledge</button>
+      </div>
+    </form>
+    <div id="receipt-box" style="margin-top:0.9rem;"></div>
+  </div>
+</div>
+
+<script>
+
+var activeCheckout = null;
+var LANG = 'en';
+var lastPets = null;
+var lastScore = null;
+var lastRoi = null;
+var Q = String.fromCharCode(39);
+
+var I18N = {
+  en: {
+    title: 'FurFund AI &middot; PetFinder.my Smart Micro-Sponsorship Engine',
+    sub: 'Zero-API-cost LightGBM care-need targeting &amp; digital fundraising for shelters and solo rescuers (MIT License)',
+    tab_donor: '1. Donor Micro-Sponsorship Feed',
+    tab_scorer: '2. Score a Fresh Pet Listing (Live ML)',
+    tab_roi: '3. Solo-Rescuer ROI Calculator',
+    tab_dash: '4. Shelter Metrics, Anti-Abuse &amp; Unit Economics',
+    ms_title: '<strong>Malaysian Shelter Care Milestones</strong> &middot; itemized in RM and mapped to verified PetFinder.my data gaps:',
+    ms_vax: 'Vaccination', ms_ster: 'Spay / Neuter', ms_dew: 'Deworming', ms_board: 'Food &amp; Boarding',
+    ms_unvax: '48.2% of listings unvaccinated', ms_unster: '67.2% unsterilized', ms_nodew: '32.1% not dewormed', ms_board_note: 'sized by predicted shelter stay',
+    guardian_title: 'Premium Feature: PawGuardian Pass (RM 15/month)',
+    guardian_desc: 'Auto-funds the highest-urgency long-stay rescue in your state each month + verified digital Rescue Impact Certificate &amp; shelter digest.',
+    guardian_btn: 'Join PawGuardian &middot; RM 15/mo',
+    species: 'Species:', all: 'All Rescues', dogs: 'Dogs', cats: 'Cats', dog: 'Dog', cat: 'Cat',
+    showing: 'Showing {n} synthetic demo rescue profiles ranked by AI Care Urgency',
+    urgency: 'Urgency', mo: 'mo', photos: 'Photos', risk: 'AI Long-Stay Risk (&gt;100d)', stay: 'Est. Stay', d: 'd',
+    total: 'Total Care Target', goal: 'Recommended Care Campaign Goal',
+    scorer_title: 'Test Live CPU Inference on Any Fresh Pet Profile',
+    scorer_desc: 'Enter any new pet profile below. Our LightGBM models compute long-stay risk, expected stay days, an itemized RM care budget, and free profile-improvement nudges in ~10 ms.',
+    f_name: 'Pet Name', f_species: 'Species', f_age: 'Age (months)', f_breed: 'Breed Code (307=Mixed)', f_state: 'State',
+    f_vax: 'Vaccinated', f_dew: 'Dewormed', f_ster: 'Sterilized', f_health: 'Health', f_photos: 'Photos Uploaded', f_fee: 'Adoption Fee (RM)', f_rescuer: 'Rescuer Type', f_desc: 'Profile Description',
+    yes: 'Yes', no: 'No', notsure: 'Not Sure', healthy: 'Healthy', minor: 'Minor Injury', serious: 'Serious Injury', solo: 'Solo Individual Rescuer', shelter: 'Established Shelter',
+    score_btn: 'Run Live FurFund AI Scoring',
+    pred_risk: 'Predicted Long-Stay Risk (&gt;100d)', exp_stay: 'Expected Shelter Stay', days: 'days', infer: 'Live CPU Inference', embed: 'Drop-in PetFinder.my / Shelter Embed Snippet',
+    roi_title: 'Solo-Rescuer ROI Calculator',
+    roi_intro: 'Built for solo individual rescuers, who are 67.6% of PetFinder.my rescuers and face a 43.7% long-stay rate (vs 28.0% overall). Adjust the sliders to project monthly RM raised against $0/month free-tier hosting. Default care target RM 220 = median out-of-fold itemized care plan for solo-rescuer listings.',
+    roi_intake: 'Pets taken in per month', roi_target: 'Average care target per pet (RM)', roi_rate: 'Care milestone funding rate (%)', roi_visitors: 'Monthly page visitors', roi_conv: 'PawGuardian RM 15/mo conversion (%)', roi_hosting: 'Hosting plan',
+    host0: '$0 / month - free tier (Render / HF Spaces)', host5: '$5 / month - micro-VPS',
+    k_net: 'Net to rescuer / month', k_host: 'Hosting cost / month', k_pets: 'Pets fully funded (equivalent)',
+    r_capacity: 'Monthly care need (intake &times; target)', r_milestone: 'Care milestone micro-sponsorships', r_guardian: 'PawGuardian passes (subs &times; RM 15)', r_gross: 'Gross monthly raised', r_gateway: 'Payment gateway fee (2.9%)', r_hosting: 'Hosting', r_net: 'Net monthly to rescuer',
+    roi_note: 'Funding rate, visitors and conversion are adjustable assumptions (defaults mirror the documented unit-economics scenario), not measured donation data. LLM API cost: $0.00.',
+    dash_bench: 'Verified 5-Fold GroupKFold (RescuerID) Benchmarks', dash_ledger: 'Session Simulated Fundraising Ledger',
+    modal_title: 'Simulated Sandbox Micro-Sponsorship', modal_name: 'Your Display Name (for Impact Certificate)',
+    sandbox: '<strong>Sandbox Notice:</strong> No real payment is processed. Protected by IP rate limiting (30/min), bot honeypot, and idempotency key.',
+    cancel: 'Cancel', confirm: 'Confirm Sandbox Pledge', sandbox_lbl: '(Simulated Sandbox Checkout)', for_: 'for',
+    cert: 'Digital Rescue Impact Certificate Issued!', receipt: 'Receipt', donor: 'Donor', gross: 'Gross', net_shelter: 'Net to Shelter', routing: 'Routing',
+    synthetic_note: 'All 30 demo profiles are 100% synthetic (fictional Malaysian rescues created for this demo). Card photos are original AI-generated images. No PetFinder.my competition data is shown.',
+    ai_photo: 'AI-generated illustrative photo',
+    gap_vax: 'Needs vaccination', gap_dew: 'Needs deworming', gap_ster_m: 'Needs neutering', gap_ster_f: 'Needs spaying',
+    gap_unknown: 'Medical status unknown', gap_injury: 'Injured - vet care', gap_senior: 'Senior', gap_ok: 'Medical care up to date', solo_tag: 'Solo rescuer',
+    ledger_tx: 'Transactions', ledger_gp: 'PawGuardian Passes', ledger_gross: 'Gross', ledger_net: 'Net to Shelters', ledger_empty: 'No sandbox pledges yet &mdash; click any care tier in Tab 1 or Tab 2 to test!'
+  },
+  bm: {
+    title: 'FurFund AI &middot; Enjin Mikro-Tajaan Pintar PetFinder.my',
+    sub: 'Sasaran keperluan penjagaan LightGBM tanpa kos API &amp; kutipan dana digital untuk pusat perlindungan dan penyelamat individu (Lesen MIT)',
+    tab_donor: '1. Suapan Mikro-Tajaan Penderma',
+    tab_scorer: '2. Nilai Penyenaraian Haiwan Baharu (ML Langsung)',
+    tab_roi: '3. Kalkulator ROI Penyelamat Individu',
+    tab_dash: '4. Metrik Pusat Perlindungan, Anti-Penyalahgunaan &amp; Ekonomi Unit',
+    ms_title: '<strong>Pencapaian Penjagaan Pusat Perlindungan Malaysia</strong> &middot; diperincikan dalam RM dan dipetakan kepada jurang data PetFinder.my yang disahkan:',
+    ms_vax: 'Vaksinasi', ms_ster: 'Kembiri / Mandul', ms_dew: 'Rawatan Cacing', ms_board: 'Makanan &amp; Tempat Perlindungan',
+    ms_unvax: '48.2% penyenaraian belum divaksin', ms_unster: '67.2% belum dikembiri/dimandulkan', ms_nodew: '32.1% belum dirawat cacing', ms_board_note: 'dikira mengikut jangkaan tempoh tinggal',
+    guardian_title: 'Ciri Premium: Pas PawGuardian (RM 15/bulan)',
+    guardian_desc: 'Membiayai secara automatik haiwan terbiar paling mendesak yang tinggal lama di negeri anda setiap bulan + Sijil Impak Penyelamat digital yang disahkan &amp; ringkasan pusat perlindungan.',
+    guardian_btn: 'Sertai PawGuardian &middot; RM 15/bln',
+    species: 'Spesies:', all: 'Semua Haiwan', dogs: 'Anjing', cats: 'Kucing', dog: 'Anjing', cat: 'Kucing',
+    showing: 'Memaparkan {n} profil penyelamatan demo sintetik, disusun mengikut Keutamaan Penjagaan AI',
+    urgency: 'Keutamaan', mo: 'bulan', photos: 'Gambar', risk: 'Risiko Tinggal Lama AI (&gt;100 hari)', stay: 'Anggaran Tinggal', d: 'hari',
+    total: 'Jumlah Sasaran Penjagaan', goal: 'Sasaran Kempen Penjagaan Disyorkan',
+    scorer_title: 'Uji Inferens CPU Langsung pada Mana-mana Profil Haiwan Baharu',
+    scorer_desc: 'Masukkan profil haiwan baharu di bawah. Model LightGBM kami mengira risiko tinggal lama, jangkaan hari tinggal, bajet penjagaan RM yang terperinci, dan cadangan penambahbaikan profil percuma dalam ~10 ms.',
+    f_name: 'Nama Haiwan', f_species: 'Spesies', f_age: 'Umur (bulan)', f_breed: 'Kod Baka (307=Kacukan)', f_state: 'Negeri',
+    f_vax: 'Divaksin', f_dew: 'Dirawat Cacing', f_ster: 'Dikembiri / Dimandulkan', f_health: 'Kesihatan', f_photos: 'Gambar Dimuat Naik', f_fee: 'Yuran Pengangkatan (RM)', f_rescuer: 'Jenis Penyelamat', f_desc: 'Penerangan Profil',
+    yes: 'Ya', no: 'Tidak', notsure: 'Tidak Pasti', healthy: 'Sihat', minor: 'Kecederaan Ringan', serious: 'Kecederaan Serius', solo: 'Penyelamat Individu', shelter: 'Pusat Perlindungan Berdaftar',
+    score_btn: 'Jalankan Penilaian FurFund AI',
+    pred_risk: 'Ramalan Risiko Tinggal Lama (&gt;100 hari)', exp_stay: 'Jangkaan Tempoh Tinggal', days: 'hari', infer: 'Inferens CPU Langsung', embed: 'Kod Benam PetFinder.my / Pusat Perlindungan',
+    roi_title: 'Kalkulator ROI Penyelamat Individu',
+    roi_intro: 'Dibina untuk penyelamat individu, iaitu 67.6% penyelamat di PetFinder.my yang menghadapi kadar tinggal lama 43.7% (berbanding 28.0% keseluruhan). Laraskan peluncur untuk mengunjurkan kutipan RM bulanan berbanding kos pengehosan $0/bulan (peringkat percuma). Sasaran lalai RM 220 = median pelan penjagaan terperinci luar lipatan bagi penyenaraian penyelamat individu.',
+    roi_intake: 'Haiwan diambil sebulan', roi_target: 'Purata sasaran penjagaan setiap haiwan (RM)', roi_rate: 'Kadar pembiayaan pencapaian penjagaan (%)', roi_visitors: 'Pelawat halaman bulanan', roi_conv: 'Kadar langganan PawGuardian RM 15/bln (%)', roi_hosting: 'Pelan pengehosan',
+    host0: '$0 / bulan - peringkat percuma (Render / HF Spaces)', host5: '$5 / bulan - VPS mikro',
+    k_net: 'Bersih kepada penyelamat / bulan', k_host: 'Kos pengehosan / bulan', k_pets: 'Haiwan dibiayai penuh (setara)',
+    r_capacity: 'Keperluan penjagaan bulanan (ambilan &times; sasaran)', r_milestone: 'Mikro-tajaan pencapaian penjagaan', r_guardian: 'Pas PawGuardian (pelanggan &times; RM 15)', r_gross: 'Jumlah kasar kutipan bulanan', r_gateway: 'Yuran gerbang pembayaran (2.9%)', r_hosting: 'Pengehosan', r_net: 'Bersih bulanan kepada penyelamat',
+    roi_note: 'Kadar pembiayaan, pelawat dan kadar langganan ialah andaian boleh laras (lalai mencerminkan senario ekonomi unit yang didokumenkan), bukan data derma yang diukur. Kos API LLM: $0.00.',
+    dash_bench: 'Penanda Aras 5-Lipatan GroupKFold (RescuerID) yang Disahkan', dash_ledger: 'Lejar Kutipan Dana Simulasi Sesi',
+    modal_title: 'Mikro-Tajaan Kotak Pasir Simulasi', modal_name: 'Nama Paparan Anda (untuk Sijil Impak)',
+    sandbox: '<strong>Notis Kotak Pasir:</strong> Tiada bayaran sebenar diproses. Dilindungi oleh had kadar IP (30/min), honeypot bot, dan kunci idempoten.',
+    cancel: 'Batal', confirm: 'Sahkan Ikrar Kotak Pasir', sandbox_lbl: '(Pembayaran Simulasi Kotak Pasir)', for_: 'untuk',
+    cert: 'Sijil Impak Penyelamat Digital Dikeluarkan!', receipt: 'Resit', donor: 'Penderma', gross: 'Kasar', net_shelter: 'Bersih kepada Pusat Perlindungan', routing: 'Penghalaan',
+    synthetic_note: 'Kesemua 30 profil demo adalah 100% sintetik (haiwan penyelamat Malaysia rekaan untuk demo ini). Gambar kad ialah imej asal janaan AI. Tiada data pertandingan PetFinder.my dipaparkan.',
+    ai_photo: 'Gambar ilustrasi janaan AI',
+    gap_vax: 'Perlukan vaksin', gap_dew: 'Perlukan rawatan cacing', gap_ster_m: 'Perlukan dikembiri', gap_ster_f: 'Perlukan dimandulkan',
+    gap_unknown: 'Status perubatan tidak diketahui', gap_injury: 'Cedera - rawatan veterinar', gap_senior: 'Warga emas', gap_ok: 'Penjagaan perubatan lengkap', solo_tag: 'Penyelamat individu',
+    ledger_tx: 'Transaksi', ledger_gp: 'Pas PawGuardian', ledger_gross: 'Kasar', ledger_net: 'Bersih kepada Pusat Perlindungan', ledger_empty: 'Belum ada ikrar kotak pasir &mdash; klik mana-mana peringkat penjagaan di Tab 1 atau Tab 2 untuk mencuba!'
+  }
+};
+function t(k) { return I18N[LANG][k]; }
+
+function setLang(lang) {
+  LANG = (lang === 'bm') ? 'bm' : 'en';
+  document.documentElement.lang = (LANG === 'bm') ? 'ms' : 'en';
+  document.getElementById('lang-en').classList.toggle('active', LANG === 'en');
+  document.getElementById('lang-bm').classList.toggle('active', LANG === 'bm');
+  applyStaticI18n();
+  renderMilestones();
+  if (lastPets) renderPets(lastPets);
+  if (lastScore) renderScore(lastScore);
+  if (lastRoi) renderRoi(lastRoi);
+  try { localStorage.setItem('furfund_lang', LANG); } catch (e) {}
+}
+
+function setText(sel, key, html) {
+  document.querySelectorAll(sel).forEach(function(el){ if (html) el.innerHTML = t(key); else el.textContent = t(key); });
+}
+
+function applyStaticI18n() {
+  document.querySelectorAll('[data-i18n]').forEach(function(el){ el.innerHTML = t(el.getAttribute('data-i18n')); });
+  document.querySelector('h1').innerHTML = t('title');
+  document.querySelector('.sub').innerHTML = t('sub');
+  var g = document.querySelector('.guardian-bar');
+  document.getElementById('guardian-title').innerHTML = t('guardian_title');
+  document.getElementById('guardian-desc').innerHTML = t('guardian_desc');
+  g.querySelector('button').innerHTML = t('guardian_btn');
+  var fs = document.getElementById('filter-species');
+  fs.options[0].textContent = t('all'); fs.options[1].textContent = t('dogs'); fs.options[2].textContent = t('cats');
+  document.getElementById('species-label').textContent = t('species');
+  var sc = document.getElementById('tab-scorer');
+  sc.querySelector('h2').textContent = t('scorer_title');
+  sc.querySelector('p').textContent = t('scorer_desc');
+  var labels = { Name: 'f_name', Type: 'f_species', Age: 'f_age', Breed1: 'f_breed', State: 'f_state', Vaccinated: 'f_vax', Dewormed: 'f_dew', Sterilized: 'f_ster', Health: 'f_health', PhotoAmt: 'f_photos', Fee: 'f_fee', is_solo_rescuer: 'f_rescuer', Description: 'f_desc' };
+  Object.keys(labels).forEach(function(name){
+    var inp = sc.querySelector('[name="' + name + '"]');
+    if (inp && inp.parentElement.querySelector('label')) inp.parentElement.querySelector('label').textContent = t(labels[name]);
+  });
+  function opts(name, keys) { var el = sc.querySelector('select[name="' + name + '"]'); keys.forEach(function(k, i){ el.options[i].textContent = t(k); }); }
+  opts('Type', ['dog', 'cat']);
+  ['Vaccinated', 'Dewormed', 'Sterilized'].forEach(function(n){ opts(n, ['no', 'yes', 'notsure']); });
+  opts('Health', ['healthy', 'minor', 'serious']);
+  opts('is_solo_rescuer', ['solo', 'shelter']);
+  sc.querySelector('button[type="submit"]').textContent = t('score_btn');
+  var hs = document.getElementById('roi-hosting');
+  hs.options[0].textContent = t('host0'); hs.options[1].textContent = t('host5');
+  var dash = document.getElementById('tab-dashboard');
+  var h3s = dash.querySelectorAll('h3'); h3s[0].textContent = t('dash_bench'); h3s[1].textContent = t('dash_ledger');
+  var modal = document.getElementById('checkout-modal');
+  modal.querySelector('h3').textContent = t('modal_title');
+  modal.querySelector('label').textContent = t('modal_name');
+  modal.querySelector('form > div').innerHTML = t('sandbox');
+  var mbtns = modal.querySelectorAll('form button'); mbtns[0].textContent = t('cancel'); mbtns[1].textContent = t('confirm');
+}
+
+function renderMilestones() {
+  document.getElementById('milestone-bar').innerHTML = t('ms_title') +
+    '<br><span class="ms"><strong>' + t('ms_vax') + '</strong> RM 55&ndash;65 &middot; ' + t('ms_unvax') + '</span>' +
+    '<span class="ms"><strong>' + t('ms_ster') + '</strong> RM 120&ndash;180 &middot; ' + t('ms_unster') + '</span>' +
+    '<span class="ms"><strong>' + t('ms_dew') + '</strong> RM 20 &middot; ' + t('ms_nodew') + '</span>' +
+    '<span class="ms"><strong>' + t('ms_board') + '</strong> RM 3.50&ndash;5/' + (LANG === 'bm' ? 'hari' : 'day') + ' &middot; ' + t('ms_board_note') + '</span>';
+}
+
+function switchTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('active'); });
+  document.querySelectorAll('.tab').forEach(function(b){ b.classList.remove('active'); });
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+  if (id === 'dashboard') { loadMetrics(); loadLedger(); }
+  if (id === 'roi') { calcRoi(); }
+}
+function urgencyBadge(u) {
+  var cls = u >= 60 ? 'badge-high' : (u >= 40 ? 'badge-med' : 'badge-low');
+  return '<span class="badge ' + cls + '">' + t('urgency') + ' ' + u + '/100</span>';
+}
+function itemLabel(i) { return (LANG === 'bm' && i.label_bm) ? i.label_bm : i.label; }
+function tierLabel(x) { return (LANG === 'bm' && x.tier_bm) ? x.tier_bm : x.tier; }
+function tierButtons(id, name, tiers) {
+  var safeName = name.replace(/'/g, '');
+  return tiers.map(function(x){
+    return '<button class="tier-btn" onclick="openCheckout(' + Q + id + Q + ',' + Q + safeName + Q + ',' + Q + x.tier + Q + ',' + x.rm + ',false)">' + tierLabel(x) + '<br>RM ' + x.rm + '</button>';
+  }).join('');
+}
+function itemsHtml(cp, totalKey) {
+  return '<div class="items">' + cp.items.map(function(i){ return '<div><span>' + itemLabel(i) + '</span><strong>RM ' + i.rm + '</strong></div>'; }).join('') +
+    '<div style="border-top:1px solid #cbd5e1;margin-top:4px;padding-top:4px;"><span><strong>' + t(totalKey) + '</strong></span><strong>RM ' + cp.total_care_rm + '</strong></div></div>';
+}
+async function loadPets() {
+  var sp = document.getElementById('filter-species').value;
+  var res = await fetch('/api/pets' + (sp ? '?species=' + encodeURIComponent(sp) : ''));
+  lastPets = await res.json();
+  renderPets(lastPets);
+}
+function gapBadges(p) {
+  var b = [];
+  if (p.Vaccinated === 2) b.push('<span class="gap">' + t('gap_vax') + '</span>');
+  if (p.Dewormed === 2) b.push('<span class="gap">' + t('gap_dew') + '</span>');
+  if (p.Sterilized === 2) b.push('<span class="gap">' + t(p.Gender === 2 ? 'gap_ster_f' : 'gap_ster_m') + '</span>');
+  if (p.Vaccinated === 3 || p.Dewormed === 3 || p.Sterilized === 3) b.push('<span class="gap gap-unknown">' + t('gap_unknown') + '</span>');
+  if (p.Health > 1) b.push('<span class="gap">' + t('gap_injury') + '</span>');
+  if (p.Age >= 48) b.push('<span class="gap gap-unknown">' + t('gap_senior') + '</span>');
+  if (!b.length) b.push('<span class="gap gap-ok">' + t('gap_ok') + '</span>');
+  if (p.is_solo_rescuer) b.push('<span class="solo-tag">' + t('solo_tag') + '</span>');
+  return '<div class="gap-badges">' + b.join('') + '</div>';
+}
+function renderPets(data) {
+  document.getElementById('synthetic-note').textContent = t('synthetic_note');
+  document.getElementById('pet-count').textContent = t('showing').replace('{n}', data.count);
+  document.getElementById('pet-grid').innerHTML = data.pets.map(function(p) {
+    var cp = p.care_plan;
+    var desc = (LANG === 'bm' && p.DescriptionBM) ? p.DescriptionBM : (p.Description || '');
+    var img = p.image_path || '/static/pets/fallback.svg';
+    return '<div class="card"><img class="pet-photo" src="' + img + '" alt="' + p.Name + '" loading="lazy" onerror="this.onerror=null;this.src=' + Q + '/static/pets/fallback.svg' + Q + ';">' +
+      '<div class="photo-credit">' + t('ai_photo') + ' &middot; ' + (LANG === 'bm' ? 'Profil sintetik' : 'Synthetic profile') + '</div>' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;"><strong>' + p.Name + ' &middot; ' + (p.Species === 'Dog' ? t('dog') : t('cat')) + '</strong>' + urgencyBadge(cp.urgency_score) + '</div>' +
+      gapBadges(p) + (desc ? '<div class="appeal">' + desc + '</div>' : '') +
+      '<div class="meta">' + p.BreedName + ' &middot; ' + p.Age + ' ' + t('mo') + ' &middot; ' + p.StateName + ' &middot; ' + t('photos') + ': ' + p.PhotoAmt + '<br>' + t('risk') + ': <strong>' + (p.p_long_stay*100).toFixed(1) + '%</strong> &middot; ' + t('stay') + ': <strong>' + p.expected_days + t('d') + '</strong></div>' +
+      itemsHtml(cp, 'total') +
+      '<div class="tiers">' + tierButtons(p.PetID, p.Name, cp.micro_tiers) + '</div></div>';
+  }).join('');
+}
+async function submitScore(e) {
+  e.preventDefault();
+  var fd = new FormData(e.target);
+  var payload = Object.fromEntries(fd.entries());
+  ['Type','Age','Breed1','Vaccinated','Dewormed','Sterilized','Health','State','PhotoAmt'].forEach(function(k){ payload[k] = parseInt(payload[k], 10); });
+  payload.Fee = parseFloat(payload.Fee);
+  payload.is_solo_rescuer = payload.is_solo_rescuer === 'true';
+  var res = await fetch('/api/score', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload) });
+  lastScore = await res.json();
+  renderScore(lastScore);
+}
+function renderScore(d) {
+  var cp = d.care_plan;
+  var nudges = (LANG === 'bm' && cp.nudges_bm) ? cp.nudges_bm : cp.nudges;
+  var nudgesHtml = nudges.map(function(n){ return '<div class="nudge">' + n + '</div>'; }).join('');
+  document.getElementById('score-result').innerHTML =
+    '<div style="border-top:1px solid var(--border);padding-top:1rem;"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;"><h3 style="margin:0;">' + d.name + ' (' + (d.species === 'Dog' ? t('dog') : t('cat')) + ', ' + d.state_name + ')</h3>' + urgencyBadge(cp.urgency_score) + '</div>' +
+    '<p style="font-size:0.9rem;">' + t('pred_risk') + ': <strong>' + (d.p_long_stay*100).toFixed(1) + '%</strong> &middot; ' + t('exp_stay') + ': <strong>' + d.expected_days + ' ' + t('days') + '</strong> &middot; ' + t('infer') + ': <strong>' + d.inference_ms + ' ms</strong></p>' +
+    itemsHtml(cp, 'goal') +
+    '<div class="tiers">' + tierButtons(d.pet_id, d.name, cp.micro_tiers) + '</div>' + nudgesHtml +
+    '<h4 style="margin:0.9rem 0 0.3rem;">' + t('embed') + '</h4><pre>' + d.embed_snippet.replace(/</g,'&lt;').replace(/>/g,'&gt;') + '</pre></div>';
+}
+function openCheckout(pet_id, pet_name, tier_name, amount_rm, is_guardian_pass) {
+  activeCheckout = { pet_id: pet_id, pet_name: pet_name, tier_name: tier_name, amount_rm: amount_rm, is_guardian_pass: is_guardian_pass, idempotency_key: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) };
+  var shownTier = tier_name;
+  if (LANG === 'bm') {
+    var bm = { 'Meal Boost': 'Bantuan Makanan', 'Care Bundle': 'Pakej Penjagaan', 'Full Care Sponsor': 'Penaja Penjagaan Penuh', 'PawGuardian Monthly Pass': 'Pas Bulanan PawGuardian' }[tier_name];
+    if (bm) shownTier = bm;
+  }
+  document.getElementById('modal-desc').textContent = shownTier + ' ' + t('for_') + ' ' + pet_name + ' - RM ' + amount_rm + ' ' + t('sandbox_lbl');
+  document.getElementById('receipt-box').innerHTML = '';
+  document.getElementById('checkout-modal').classList.add('open');
+}
+function closeCheckout() { document.getElementById('checkout-modal').classList.remove('open'); }
+async function submitDonation(e) {
+  e.preventDefault();
+  var body = Object.assign({}, activeCheckout, { donor_name: document.getElementById('donor-name').value, website_honeypot: document.getElementById('hp-field').value });
+  var res = await fetch('/api/donate', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) });
+  var r = await res.json();
+  if (!res.ok) { document.getElementById('receipt-box').innerHTML = '<div class="nudge">' + (r.detail || 'Error') + '</div>'; return; }
+  document.getElementById('receipt-box').innerHTML =
+    '<div style="background:#dcfce7;border:1px solid #86efac;padding:0.75rem;border-radius:8px;font-size:0.84rem;"><strong>' + t('cert') + '</strong><br>' + t('receipt') + ': <code>' + r.receipt_id + '</code><br>' + t('donor') + ': ' + r.donor_name + ' &middot; ' + t('gross') + ': RM ' + r.gross_rm + ' &middot; ' + t('net_shelter') + ': <strong>RM ' + r.net_to_shelter_rm + '</strong><br>' + t('routing') + ': ' + r.payout_routing + '</div>';
+  loadLedger();
+}
+async function calcRoi() {
+  var ids = ['intake', 'target', 'rate', 'visitors', 'conv'];
+  ids.forEach(function(k){
+    var el = document.getElementById('roi-' + k);
+    var v = document.getElementById('roi-' + k + '-v');
+    v.textContent = (k === 'target') ? 'RM ' + el.value : ((k === 'rate' || k === 'conv') ? el.value + '%' : el.value);
+  });
+  var body = {
+    monthly_intake: parseInt(document.getElementById('roi-intake').value, 10),
+    avg_care_target_rm: parseFloat(document.getElementById('roi-target').value),
+    milestone_funding_rate_pct: parseFloat(document.getElementById('roi-rate').value),
+    monthly_visitors: parseInt(document.getElementById('roi-visitors').value, 10),
+    pawguardian_conversion_pct: parseFloat(document.getElementById('roi-conv').value),
+    hosting_usd_per_month: parseFloat(document.getElementById('roi-hosting').value)
+  };
+  var res = await fetch('/api/roi', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body) });
+  if (!res.ok) return;
+  lastRoi = await res.json();
+  renderRoi(lastRoi);
+}
+function renderRoi(r) {
+  var fmt = function(v){ return 'RM ' + v.toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  document.getElementById('roi-kpis').innerHTML =
+    '<div class="kpi"><div class="val" id="roi-net">' + fmt(r.net_monthly_rm) + '</div><div class="lbl">' + t('k_net') + '</div></div>' +
+    '<div class="kpi"><div class="val">$' + r.hosting_cost_usd.toFixed(2) + '</div><div class="lbl">' + t('k_host') + '</div></div>' +
+    '<div class="kpi"><div class="val">' + r.pets_fully_funded_equivalent.toFixed(1) + '</div><div class="lbl">' + t('k_pets') + '</div></div>';
+  var rows = [
+    ['r_capacity', r.care_capacity_rm], ['r_milestone', r.milestone_gross_rm], ['r_guardian', r.pawguardian_rm],
+    ['r_gross', r.gross_monthly_rm], ['r_gateway', -r.gateway_fee_rm], ['r_hosting', -r.hosting_cost_rm], ['r_net', r.net_monthly_rm]
+  ];
+  document.querySelector('#roi-table tbody').innerHTML = rows.map(function(x, i){
+    return '<tr><td>' + t(x[0]) + '</td><td>' + (i === rows.length - 1 ? '<strong>' + fmt(x[1]) + '</strong>' : fmt(x[1])) + '</td></tr>';
+  }).join('');
+  document.getElementById('roi-note').textContent = t('roi_note');
+}
+async function loadMetrics() {
+  var res = await fetch('/api/metrics');
+  var m = await res.json();
+  var ff = m.unit_economics.furfund_ai_system;
+  document.getElementById('kpi-row').innerHTML =
+    '<div class="kpi"><div class="val">' + m.long_stay_models[2].roc_auc + '</div><div class="lbl">5-Fold GroupKFold ROC-AUC</div></div>' +
+    '<div class="kpi"><div class="val">' + m.targeting_metrics.top20_lift + 'x</div><div class="lbl">Top-20% Long-Stay Targeting Lift</div></div>' +
+    '<div class="kpi"><div class="val">$' + ff.hosting_inference_cost_usd_per_1k_mau.toFixed(2) + '</div><div class="lbl">Hosting + Inference / 1,000 MAU</div></div>' +
+    '<div class="kpi"><div class="val">$' + ff.net_funds_to_shelters_usd_per_1k_mau.toFixed(2) + '</div><div class="lbl">Est. Net Raised / 1,000 MAU (' + ff.net_margin_pct + '% margin)</div></div>';
+  document.querySelector('#bench-table tbody').innerHTML = m.long_stay_models.map(function(r){
+    return '<tr><td>' + r.model + '</td><td><strong>' + r.roc_auc.toFixed(4) + '</strong></td><td>' + r.pr_auc.toFixed(4) + '</td><td>' + r.ece.toFixed(4) + '</td></tr>';
+  }).join('');
+}
+async function loadLedger() {
+  var res = await fetch('/api/ledger');
+  var l = await res.json();
+  document.getElementById('ledger-summary').innerHTML = t('ledger_tx') + ': <strong>' + l.transactions + '</strong> &middot; ' + t('ledger_gp') + ': <strong>' + l.guardian_passes + '</strong> &middot; ' + t('ledger_gross') + ': <strong>RM ' + l.total_gross_rm + '</strong> &middot; ' + t('ledger_net') + ': <strong>RM ' + l.total_net_to_shelters_rm + '</strong>';
+  document.querySelector('#ledger-table tbody').innerHTML = l.recent.length
+    ? l.recent.map(function(d){ return '<tr><td><code>' + d.receipt_id.slice(-8) + '</code></td><td>' + d.pet_name + ' (' + d.tier_name + ')</td><td>RM ' + d.gross_rm + '</td><td><strong>RM ' + d.net_to_shelter_rm + '</strong></td></tr>'; }).join('')
+    : '<tr><td colspan="4" style="color:var(--muted);">' + t('ledger_empty') + '</td></tr>';
+}
+(function init(){
+  var saved = 'en';
+  try { saved = localStorage.getItem('furfund_lang') || 'en'; } catch (e) {}
+  var q = new URLSearchParams(location.search).get('lang');
+  if (q) saved = q;
+  setLang(saved);
+  loadPets();
+  var tb = new URLSearchParams(location.search).get('tab');
+  if (tb && document.getElementById('tab-' + tb)) { var btns = document.querySelectorAll('.tabs .tab'); var order = ['donor','scorer','roi','dashboard']; switchTab(tb, btns[order.indexOf(tb)]); }
+  calcRoi();
+})();
+
+</script>
+</body>
+</html>
