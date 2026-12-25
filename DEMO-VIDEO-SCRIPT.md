@@ -1,29 +1,34 @@
-# FurFund AI — 3-Minute Demo Video Script (PetFinder.my AI Fur Good) — v3
+# FurFund AI - 3-Minute Demo Video Script (PetFinder.my AI Fur Good) - v4
 
-**Target Length:** about 2 minutes 50 seconds (strictly <= 3:00)  
-**Goal:** Pass the Top-100 video screening gate cleanly by showing a real, working system on fresh inputs, the bilingual EN/BM cards, the solo-rescuer ROI calculator, verified ML benchmarks, and $0-API-cost unit economics.
+**Target length:** about 2 minutes 50 seconds (strictly <= 3:00)
+**Goal:** Pass the Top-100 video screening with a sharp hook in the first 20 seconds, then show live v4 scoring with explanations, the embeddable widget, the shareable care-card, safeguards, and verified benchmarks.
 
 ---
 
-### [0:00 - 0:22] The Problem & Hook (Screen: Live FurFund AI Header + Tab 1)
-- **Narration:** "Hi judges — I'm Ray Richardson, presenting **FurFund AI**, an open-source, zero-API-cost micro-sponsorship engine for PetFinder.my, shelters, and solo rescuers. Across 14,993 historical listings, 28% of pets stay unadopted past 100 days, 48% are unvaccinated, 67% are unsterilized, and 68% of rescuers are solo individuals facing a 44% long-stay rate. A lonely 'Donate Now' button doesn't tell donors which pet needs help or what RM 30 buys."
+### [0:00 - 0:20] Hook (Screen: Donor feed, top urgent synthetic rescue)
+- **Action:** Open the live app on Tab 1. Cursor highlights the top card's urgency badge and itemized RM care list.
+- **Narration:** "Twenty-eight percent of PetFinder.my pets wait more than 100 days for a home, and solo rescuers, two thirds of all rescuers, see 44 percent. A 'Donate Now' button never says which pet needs help or what RM 30 buys. FurFund AI turns every listing into itemized RM care milestones, scored by a CPU model that costs nothing to run."
 
-### [0:22 - 1:00] Donor Feed, Bilingual EN/BM Toggle & PawGuardian Pass (Screen: Tab 1)
-- **Action:** Show the Malaysian Shelter Care Milestones banner, scroll the ranked rescue cards, click **BM** in the header toggle and watch every card, tier, and label switch to Bahasa Malaysia, then click **EN**. Click **Care Bundle** on an urgent rescue, confirm the sandbox checkout, and show the **Digital Rescue Impact Certificate** (`FF-SANDBOX-...`). Point to the **PawGuardian Pass (RM 15/month)** banner.
-- **Narration:** "FurFund AI replaces generic donate buttons with AI-ranked, itemized RM care milestones — vaccination, deworming, kembiri or mandul, vet recovery, and boarding. One click switches the whole experience between English and Bahasa Malaysia, using a static dictionary with zero translation-API cost, so Malaysian donors and rescuers can give in their own language. Donors pick a RM 15 Meal Boost, Care Bundle, or Full Care Sponsor, or join the Premium **PawGuardian Pass**. Each card is labeled as a synthetic demo profile with an original AI-generated photo, so the public demo contains no competition listing data or images. Checkout is a clearly labeled sandbox protected by rate limiting, a bot honeypot, and idempotency keys."
+### [0:20 - 0:50] Donor Feed, EN/BM, Sandbox Checkout (Screen: Tab 1)
+- **Action:** Scroll cards, toggle BM and back to EN, click Care Bundle, confirm sandbox checkout, show the impact certificate.
+- **Narration:** "Each rescue shows vaccination, deworming, spay or neuter, vet care and boarding in ringgit. One click switches everything to Bahasa Malaysia with zero translation-API cost. Checkout is a labeled sandbox with an impact certificate. All demo profiles are synthetic, with original AI-generated photos."
 
-### [1:00 - 1:35] Testing Fresh Inputs Live on CPU LightGBM (Screen: Tab 2 — Fresh Pet Scorer)
-- **Action:** Switch to Tab 2. Keep the default fresh pet (*Kopi*, Dog, 36 months, Selangor, unvaccinated, not dewormed, not sterilized, Minor Injury, 0 Photos, Solo Rescuer). Click **Run Live FurFund AI Scoring**, then toggle BM to show the result in Bahasa Malaysia.
-- **Narration:** "To prove real ML runs live on fresh inputs, let's score a new stray rescue with a minor injury and zero photos. In milliseconds on CPU — with zero LLM API calls — our 1.47 MB LightGBM bundle returns the long-stay risk, expected shelter days, an itemized RM care target, a drop-in PetFinder.my embed snippet, and a nudge warning that 0-photo listings suffer a 62.5% unadopted rate."
+### [0:50 - 1:20] Fresh Listing Scored Live, with TreeSHAP Explanations (Screen: Tab 2)
+- **Action:** Score the default fresh pet (Kopi, injured, 0 photos, solo rescuer). Scroll to "Why this score?" and toggle BM.
+- **Narration:** "Here is a brand-new listing a judge can type in. In about 12 milliseconds on CPU, our v4 ensemble returns long-stay risk, expected stay, the RM care target, and exact TreeSHAP drivers in plain English or Bahasa Malaysia: no photos, solo rescuer, and description wording push this pet toward a longer stay."
 
-### [1:35 - 2:05] Solo-Rescuer ROI Calculator (Screen: Tab 3)
-- **Action:** Switch to Tab 3. Move **Pets taken in per month** from 4 to 10, then switch the hosting plan from $0 free tier to $5 micro-VPS and back.
-- **Narration:** "Solo rescuers can plan ahead with our ROI calculator. With four pets a month, a RM 220 median care target, and a 40% milestone funding rate, plus PawGuardian passes, the projection is RM 365.10 net per month — against $0 per month hosting on a free tier. These funding rates are adjustable assumptions, not measured donation data, so each rescuer can test their own scenario."
+### [1:20 - 1:45] Shareable Care-Card (Screen: Tab 1 or Tab 2)
+- **Action:** Click Share Care-Card, show the poster, toggle BM, click Download PNG.
+- **Narration:** "One click creates a shareable care-card poster in English or Bahasa Malaysia, drawn in the browser at zero cost: photo, ML long-stay priority, itemized RM milestones and a sponsor call to action, ready for WhatsApp, Instagram or Facebook."
 
-### [2:05 - 2:38] Verified ML Validation & Unit Economics (Screen: Tab 4 + Kaggle Notebook)
-- **Action:** Switch to Tab 4 (KPIs, GroupKFold table, session ledger), then briefly show the public Kaggle Notebook and charts.
-- **Narration:** "Our public Kaggle Notebook validates with 5-fold GroupKFold by RescuerID — zero rescuer leakage. The selected LightGBM reaches 0.7530 ROC-AUC, 0.5370 PR-AUC, 0.0095 calibration error, and a 2.05x targeting lift on long-stay pets. We report honest negative ablations too: TF-IDF SVD slightly lowered AUC, and Pawpularity photo flags alone don't beat the mean baseline. Result: about $0.50 hosting per 1,000 monthly users against an estimated $360.84 net raised."
+### [1:45 - 2:05] Embed on PetFinder.my (Screen: Tab 5)
+- **Action:** Open the Embed tab, switch pet and widget language, show the live preview and copy the one-line snippet.
+- **Narration:** "Rescuers can drop the same Care-Milestone widget next to a listing with one line of code. The preview runs on synthetic data and never scrapes PetFinder.my."
 
-### [2:38 - 2:50] Closing: Zero-Cost Deployment (Screen: Tab 1 + GitHub + MIT License)
-- **Action:** Show `render.yaml` / Dockerfile in the repo briefly.
-- **Narration:** "FurFund AI is MIT-licensed, bilingual, and deploys free on Render or Hugging Face Spaces with our ready-made configs — ready for PetFinder.my and shelters worldwide. Thank you!"
+### [2:05 - 2:35] Verified Benchmarks, Safeguards and Cost (Screen: Tab 4)
+- **Action:** Show KPI 0.7776, the benchmark table, and the Safeguards & Cost Telemetry panel. Briefly show the Kaggle notebook table.
+- **Narration:** "On the same 5-fold GroupKFold by rescuer, the v4 ensemble reaches 0.7776 ROC-AUC versus 0.7530 for v1, with better calibration, and ordinal QWK rises from 0.337 to 0.349. We report the caveats too, including one fold where v4 trailed v1. Donations are protected by per-IP rate limits, a honeypot, idempotency keys and a duplicate-payload check, shown live in the telemetry panel. The bundle is 2.07 MB, API cost is zero, and hosting is free-tier or pennies per thousand users."
+
+### [2:35 - 2:50] Close (Screen: Tab 3 ROI, then repo)
+- **Action:** Show the ROI calculator default RM 365.10, then the GitHub repo.
+- **Narration:** "Solo rescuers can project their own monthly net with the ROI calculator. FurFund AI is MIT-licensed, bilingual, and deployable free on Render or Hugging Face Spaces. Thank you!"

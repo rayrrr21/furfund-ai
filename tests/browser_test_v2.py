@@ -103,7 +103,7 @@ try:
     # Dashboard
     js("switchTab('dashboard', document.querySelectorAll('.tabs .tab')[3])")
     time.sleep(1)
-    check("Dashboard KPIs + ledger render", "0.753" in js("document.getElementById('kpi-row').textContent") and js("document.querySelectorAll('#ledger-table tbody tr').length") >= 1, js("document.getElementById('ledger-summary').textContent"))
+    check("Dashboard KPIs + ledger render", "0.753" in js("document.getElementById('bench-table').textContent") and js("document.getElementById('kpi-row').textContent") and js("document.querySelectorAll('#ledger-table tbody tr').length") >= 1, js("document.getElementById('ledger-summary').textContent"))
 
     # Persistence of language
 

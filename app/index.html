@@ -68,6 +68,18 @@
   .slider-row .sv { float: right; font-weight: 700; color: var(--accent); }
   input[type=range] { padding: 0; }
   table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+  .share-btn { margin-top: 0.6rem; width: 100%; border: 1px dashed var(--blue); background: #eff6ff; color: var(--blue); border-radius: 8px; padding: 0.45rem; cursor: pointer; font-weight: 700; font-size: 0.8rem; }
+  .share-btn:hover { background: var(--blue); color: #fff; }
+  .shap { border-top: 1px dashed var(--border); margin-top: 0.8rem; }
+  .shap-sub { font-size: 0.78rem; font-weight: 700; color: var(--muted); margin: 0.4rem 0 0.2rem; }
+  .shap-row { display: grid; grid-template-columns: minmax(140px, 1.4fr) 2fr 52px; gap: 0.5rem; align-items: center; font-size: 0.82rem; padding: 0.12rem 0; }
+  .shap-bar { background: #f1f5f9; border-radius: 4px; height: 10px; overflow: hidden; display: block; }
+  .shap-bar span { display: block; height: 10px; }
+  .shap-val { text-align: right; font-weight: 700; }
+  #carecard-canvas { width: 100%; max-width: 380px; border: 1px solid var(--border); border-radius: 10px; display: block; margin: 0 auto; }
+  .embed-grid { display: grid; grid-template-columns: minmax(280px, 380px) 1fr; gap: 1rem; }
+  @media (max-width: 800px) { .embed-grid { grid-template-columns: 1fr; } }
+  #embed-preview { width: 340px; max-width: 100%; height: 530px; border: 1px solid var(--border); border-radius: 14px; background: #fff; }
   th, td { text-align: left; padding: 0.5rem; border-bottom: 1px solid var(--border); }
 </style>
 </head>
@@ -76,10 +88,10 @@
   <div class="wrap header-row">
     <div>
       <h1>FurFund AI &middot; PetFinder.my Smart Micro-Sponsorship Engine</h1>
-      <p class="sub">Zero-API-cost LightGBM care-need targeting &amp; digital fundraising for shelters and solo rescuers (MIT License)</p>
+      <p class="sub">Zero-API-cost ML care-need targeting &amp; digital fundraising for shelters and solo rescuers (MIT License)</p>
     </div>
     <div>
-      <span class="pill">CPU LightGBM &middot; 1.47 MB</span>
+      <span class="pill" id="bundle-pill">CPU Ensemble v4 &middot; 2.07 MB</span>
       <span class="pill">$0.00 LLM API Cost</span>
       <span class="pill">Sandbox Payments</span>
       <span class="pill" id="lang-toggle" role="group" aria-label="Language">
@@ -96,6 +108,7 @@
     <button class="tab" data-i18n="tab_scorer" onclick="switchTab('scorer', this)">2. Score a Fresh Pet Listing (Live ML)</button>
     <button class="tab" data-i18n="tab_roi" onclick="switchTab('roi', this)">3. Solo-Rescuer ROI Calculator</button>
     <button class="tab" data-i18n="tab_dash" onclick="switchTab('dashboard', this)">4. Shelter Metrics, Anti-Abuse &amp; Unit Economics</button>
+    <button class="tab" id="tab-btn-embed" data-i18n="tab_embed" onclick="switchTab('embed', this)">5. Embed on PetFinder.my</button>
   </div>
 
   <section id="tab-donor" class="panel active">
@@ -124,7 +137,7 @@
   <section id="tab-scorer" class="panel">
     <div class="card">
       <h2 style="margin-top:0;font-size:1.15rem;">Test Live CPU Inference on Any Fresh Pet Profile</h2>
-      <p style="font-size:0.88rem;color:var(--muted);margin-top:0;">Enter any new pet profile below. Our LightGBM models compute long-stay risk, expected stay days, an itemized RM care budget, and free profile-improvement nudges in ~10 ms.</p>
+      <p style="font-size:0.88rem;color:var(--muted);margin-top:0;">Enter any new pet profile below. Our v4 CPU ensemble computes long-stay risk, expected stay days, an itemized RM care budget, and free profile-improvement nudges in ~10 ms.</p>
       <form id="score-form" onsubmit="submitScore(event)">
         <div class="form-grid">
           <div><label>Pet Name</label><input name="Name" value="Kopi" required /></div>
@@ -182,13 +195,40 @@
     </div>
   </section>
 
+  <section id="tab-embed" class="panel">
+    <div class="card">
+      <h2 id="embed-h" style="margin-top:0;font-size:1.15rem;">Embed the Care-Milestone Widget on a PetFinder.my Listing</h2>
+      <p id="embed-p" style="font-size:0.88rem;color:var(--muted);margin-top:0;">Pick a synthetic demo pet and a language to preview the drop-in widget a rescuer could place beside a listing. Copy the one-line script or iframe snippet.</p>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:0.9rem;">
+        <div><label id="embed-pet-lbl" for="embed-pet">Demo pet</label><select id="embed-pet" onchange="updateEmbed()" style="width:auto;"></select></div>
+        <div><label id="embed-lang-lbl" for="embed-lang">Widget language</label><select id="embed-lang" onchange="updateEmbed()" style="width:auto;"><option value="en">English</option><option value="bm">Bahasa Malaysia</option></select></div>
+      </div>
+      <div class="embed-grid">
+        <div>
+          <h4 id="preview" style="margin:0 0 0.4rem;">Live widget preview</h4>
+          <iframe id="embed-preview" title="FurFund AI widget preview" src="about:blank"></iframe>
+        </div>
+        <div>
+          <h4 id="script-lbl" style="margin:0 0 0.3rem;">One-line script snippet</h4>
+          <pre id="embed-script"></pre>
+          <button class="tab copy-btn" onclick="copySnippet('embed-script')">Copy</button> <span id="embed-script-copied" style="font-size:0.8rem;color:var(--accent);font-weight:700;"></span>
+          <h4 id="iframe-lbl" style="margin:0.9rem 0 0.3rem;">Iframe snippet</h4>
+          <pre id="embed-iframe-code"></pre>
+          <button class="tab copy-btn" onclick="copySnippet('embed-iframe-code')">Copy</button> <span id="embed-iframe-code-copied" style="font-size:0.8rem;color:var(--accent);font-weight:700;"></span>
+          <p id="embed-note" class="synthetic-note" style="margin-top:0.9rem;">Runs on 100% synthetic demo profiles with original AI-generated photos. It never scrapes PetFinder.my and makes no paid API calls.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="tab-dashboard" class="panel">
     <div id="kpi-row" class="kpi-grid"></div>
+    <div class="card" id="telemetry-box" style="margin-bottom:1rem;"></div>
     <div class="grid" style="grid-template-columns: 1fr 1fr;">
       <div class="card">
         <h3 style="margin-top:0;">Verified 5-Fold GroupKFold (RescuerID) Benchmarks</h3>
         <table id="bench-table"><thead><tr><th>Model</th><th>ROC-AUC</th><th>PR-AUC</th><th>ECE</th></tr></thead><tbody></tbody></table>
-        <p style="font-size:0.8rem;color:var(--muted);margin-bottom:0;">Honest ablation: LightGBM (Tabular + Domain Text) beats TF-IDF SVD (0.7530 vs 0.7492) and cuts bundle size to 1.47 MB. Pawpularity tabular flags alone match mean baseline (RMSE 20.59).</p>
+        <p style="font-size:0.8rem;color:var(--muted);margin-bottom:0;">v4 diverse classical ensemble (LightGBM + HistGradientBoosting + Logistic Regression) benchmarked against v1 on the same 5-fold GroupKFold by RescuerID. All learned text and target-encoding features are fitted inside the training folds only.</p>
       </div>
       <div class="card">
         <h3 style="margin-top:0;">Session Simulated Fundraising Ledger</h3>
@@ -198,6 +238,18 @@
     </div>
   </section>
 </main>
+
+<div id="carecard-modal" class="modal-bg">
+  <div class="modal" style="max-width:440px;">
+    <h3 id="carecard-title" style="margin-top:0;">Shareable Care-Card (PNG, generated in your browser)</h3>
+    <canvas id="carecard-canvas" width="1080" height="1350"></canvas>
+    <p id="carecard-note" style="font-size:0.78rem;color:var(--muted);"></p>
+    <div style="display:flex;gap:0.6rem;justify-content:flex-end;">
+      <button type="button" class="tab" id="carecard-close" onclick="closeCareCard()">Close</button>
+      <a class="btn-primary" id="carecard-download" href="#" download="furfund-care-card.png" style="text-decoration:none;">Download PNG</a>
+    </div>
+  </div>
+</div>
 
 <div id="checkout-modal" class="modal-bg">
   <div class="modal">
@@ -221,6 +273,220 @@
 
 <script>
 
+/* ======================= FurFund AI v4 UI additions ======================= */
+var PET_INDEX = {};
+var V4 = {
+  en: {
+    share: 'Share Care-Card', share_title: 'Shareable Care-Card (PNG, generated in your browser)', download: 'Download PNG',
+    close: 'Close', share_note: 'Generated locally on your device at $0 cost. Ready for WhatsApp, Instagram or Facebook. Demo profiles are 100% synthetic.',
+    priority: 'Long-Stay Priority', high: 'High', medium: 'Medium', lower: 'Lower', care_goal: 'Care goal',
+    cta: 'Sponsor a care milestone on FurFund AI', synth: 'Synthetic demo profile - AI-generated photo', risk_lbl: 'ML long-stay risk',
+    why: 'Why this score? TreeSHAP drivers (LightGBM component)', raises: 'Raises long-stay risk', lowers: 'Lowers long-stay risk',
+    why_note: 'Exact TreeSHAP contributions in log-odds, grouped into plain-language factors. Positive = pushes toward a longer shelter stay.',
+    embed_h: 'Embed the Care-Milestone Widget on a PetFinder.my Listing', embed_p: 'Pick a synthetic demo pet and a language to preview the drop-in widget a rescuer could place beside a listing. Copy the one-line script or iframe snippet.',
+    embed_pet: 'Demo pet', embed_lang: 'Widget language', copy: 'Copy', copied: 'Copied!', script_lbl: 'One-line script snippet', iframe_lbl: 'Iframe snippet',
+    embed_note: 'Runs on 100% synthetic demo profiles with original AI-generated photos. It never scrapes PetFinder.my and makes no paid API calls.',
+    preview: 'Live widget preview', tel_h: 'Safeguards & Cost Telemetry (live)', tel_req: 'Requests served', tel_lat: 'Median inference (live)',
+    tel_block: 'Blocked bot / abuse attempts', tel_cost: 'Hosting + inference / 1,000 MAU', tel_detail: 'Rate-limit blocks', tel_hp: 'Honeypot blocks', tel_dup: 'Duplicate-payload blocks', tel_replay: 'Idempotent replays',
+    bench_note: 'v4 diverse classical ensemble (LightGBM + HistGradientBoosting + Logistic Regression) vs v1 on the same 5-fold GroupKFold by RescuerID. Bundle',
+    months: 'months', solo: 'Solo rescuer'
+  },
+  bm: {
+    share: 'Kongsi Kad Penjagaan', share_title: 'Kad Penjagaan Boleh Dikongsi (PNG, dijana dalam pelayar anda)', download: 'Muat Turun PNG',
+    close: 'Tutup', share_note: 'Dijana secara setempat pada peranti anda dengan kos $0. Sedia untuk WhatsApp, Instagram atau Facebook. Profil demo adalah 100% sintetik.',
+    priority: 'Keutamaan Tinggal Lama', high: 'Tinggi', medium: 'Sederhana', lower: 'Rendah', care_goal: 'Sasaran penjagaan',
+    cta: 'Taja satu pencapaian penjagaan di FurFund AI', synth: 'Profil demo sintetik - gambar janaan AI', risk_lbl: 'Risiko tinggal lama (ML)',
+    why: 'Mengapa skor ini? Pemacu TreeSHAP (komponen LightGBM)', raises: 'Meningkatkan risiko tinggal lama', lowers: 'Mengurangkan risiko tinggal lama',
+    why_note: 'Sumbangan TreeSHAP tepat dalam log-odds, dikumpulkan kepada faktor mudah difahami. Positif = menolak ke arah tinggal lebih lama di pusat perlindungan.',
+    embed_h: 'Benamkan Widget Pencapaian Penjagaan pada Penyenaraian PetFinder.my', embed_p: 'Pilih haiwan demo sintetik dan bahasa untuk pratonton widget sedia pasang yang boleh diletakkan penyelamat di sebelah penyenaraian. Salin snippet skrip satu baris atau iframe.',
+    embed_pet: 'Haiwan demo', embed_lang: 'Bahasa widget', copy: 'Salin', copied: 'Disalin!', script_lbl: 'Snippet skrip satu baris', iframe_lbl: 'Snippet iframe',
+    embed_note: 'Berjalan pada profil demo 100% sintetik dengan gambar asal janaan AI. Ia tidak pernah mengikis PetFinder.my dan tidak membuat panggilan API berbayar.',
+    preview: 'Pratonton widget langsung', tel_h: 'Telemetri Perlindungan & Kos (langsung)', tel_req: 'Permintaan dilayan', tel_lat: 'Inferens median (langsung)',
+    tel_block: 'Percubaan bot / penyalahgunaan disekat', tel_cost: 'Pengehosan + inferens / 1,000 MAU', tel_detail: 'Sekatan had kadar', tel_hp: 'Sekatan honeypot', tel_dup: 'Sekatan muatan pendua', tel_replay: 'Ulangan idempoten',
+    bench_note: 'Ensemble klasik pelbagai v4 (LightGBM + HistGradientBoosting + Regresi Logistik) berbanding v1 pada 5-lipatan GroupKFold mengikut RescuerID yang sama. Bundel',
+    months: 'bulan', solo: 'Penyelamat individu'
+  }
+};
+function v(k) { return V4[LANG][k]; }
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+function priorityOf(p) {
+  if (p >= 0.45) return { key: 'high', color: '#b91c1c', bg: '#fee2e2' };
+  if (p >= 0.28) return { key: 'medium', color: '#b45309', bg: '#fef3c7' };
+  return { key: 'lower', color: '#15803d', bg: '#dcfce7' };
+}
+
+/* ---------- Shareable bilingual care-card (client-side canvas, $0) ---------- */
+function loadImg(src) {
+  return new Promise(function(res) {
+    var im = new Image();
+    im.onload = function() { res(im); };
+    im.onerror = function() { if (src.indexOf('fallback') < 0) { loadImg('/static/pets/fallback.svg').then(res); } else { res(null); } };
+    im.src = src;
+  });
+}
+function wrapText(ctx, text, x, y, maxW, lh, maxLines) {
+  var words = String(text).split(' '), line = '', lines = 0;
+  for (var i = 0; i < words.length; i++) {
+    var test = line ? line + ' ' + words[i] : words[i];
+    if (ctx.measureText(test).width > maxW && line) {
+      ctx.fillText(line, x, y); y += lh; lines++; line = words[i];
+      if (maxLines && lines >= maxLines - 1) { break; }
+    } else { line = test; }
+  }
+  ctx.fillText(line, x, y);
+  return y + lh;
+}
+async function drawCareCard(pet) {
+  var c = document.getElementById('carecard-canvas');
+  var ctx = c.getContext('2d');
+  var W = 1080, H = 1350;
+  c.width = W; c.height = H;
+  var bm = LANG === 'bm';
+  ctx.fillStyle = '#fffaf3'; ctx.fillRect(0, 0, W, H);
+  var g = ctx.createLinearGradient(0, 0, W, 0); g.addColorStop(0, '#0f172a'); g.addColorStop(1, '#0f766e');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, 120);
+  ctx.fillStyle = '#fff'; ctx.font = 'bold 46px sans-serif'; ctx.fillText('FurFund AI', 50, 76);
+  ctx.font = '30px sans-serif'; ctx.textAlign = 'right';
+  ctx.fillText(bm ? 'Kad Penjagaan Haiwan' : 'Pet Care-Card', W - 50, 74); ctx.textAlign = 'left';
+  var img = await loadImg(pet.image_path || '/static/pets/fallback.svg');
+  var ix = 50, iy = 150, iw = W - 100, ih = 560;
+  ctx.save(); ctx.beginPath(); ctx.rect(ix, iy, iw, ih); ctx.clip();
+  if (img) {
+    var r = Math.max(iw / img.width, ih / img.height);
+    var dw = img.width * r, dh = img.height * r;
+    ctx.drawImage(img, ix + (iw - dw) / 2, iy + (ih - dh) / 2, dw, dh);
+  } else { ctx.fillStyle = '#e2e8f0'; ctx.fillRect(ix, iy, iw, ih); }
+  ctx.restore();
+  var y = iy + ih + 70;
+  var species = pet.Species === 'Dog' ? (bm ? 'Anjing' : 'Dog') : (bm ? 'Kucing' : 'Cat');
+  ctx.fillStyle = '#0f172a'; ctx.font = 'bold 64px sans-serif'; ctx.fillText(pet.Name, 50, y);
+  ctx.font = '32px sans-serif'; ctx.fillStyle = '#475569';
+  ctx.fillText(species + '  |  ' + pet.Age + ' ' + v('months') + '  |  ' + (pet.StateName || '') + (pet.is_solo_rescuer ? '  |  ' + v('solo') : ''), 50, y + 48);
+  var pr = priorityOf(pet.p_long_stay);
+  var label = v('priority') + ': ' + v(pr.key);
+  ctx.font = 'bold 30px sans-serif';
+  var bw = ctx.measureText(label).width + 44;
+  ctx.fillStyle = pr.bg; ctx.fillRect(50, y + 72, bw, 54);
+  ctx.fillStyle = pr.color; ctx.fillText(label, 72, y + 110);
+  ctx.fillStyle = '#334155'; ctx.font = '28px sans-serif';
+  ctx.fillText(v('risk_lbl') + ': ' + (pet.p_long_stay * 100).toFixed(1) + '%', 70 + bw, y + 110);
+  y = y + 175;
+  var cp = pet.care_plan;
+  ctx.fillStyle = '#f1f5f9'; ctx.fillRect(50, y - 40, W - 100, 62 * (cp.items.length + 1) + 30);
+  cp.items.forEach(function(it) {
+    var lab = (bm && it.label_bm) ? it.label_bm : it.label;
+    ctx.font = '34px sans-serif';
+    while (ctx.measureText(lab).width > 640 && parseInt(ctx.font, 10) > 22) { ctx.font = (parseInt(ctx.font, 10) - 2) + 'px sans-serif'; }
+    ctx.fillStyle = '#0f172a'; ctx.fillText(lab, 80, y);
+    ctx.font = '34px sans-serif';
+    ctx.textAlign = 'right'; ctx.fillText('RM ' + Number(it.rm).toFixed(0), W - 80, y); ctx.textAlign = 'left';
+    y += 62;
+  });
+  ctx.strokeStyle = '#cbd5e1'; ctx.beginPath(); ctx.moveTo(80, y - 42); ctx.lineTo(W - 80, y - 42); ctx.stroke();
+  ctx.font = 'bold 38px sans-serif'; ctx.fillStyle = '#0f766e';
+  ctx.fillText(v('care_goal'), 80, y);
+  ctx.textAlign = 'right'; ctx.fillText('RM ' + Number(cp.total_care_rm).toFixed(0), W - 80, y); ctx.textAlign = 'left';
+  ctx.fillStyle = '#0f766e'; ctx.fillRect(50, H - 150, W - 100, 80);
+  ctx.fillStyle = '#fff'; ctx.font = 'bold 34px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText(v('cta'), W / 2, H - 98);
+  ctx.fillStyle = '#64748b'; ctx.font = '24px sans-serif';
+  ctx.fillText(v('synth'), W / 2, H - 32); ctx.textAlign = 'left';
+  return c;
+}
+async function openCareCard(petId) {
+  var pet = PET_INDEX[petId];
+  if (!pet) return;
+  document.getElementById('carecard-modal').classList.add('open');
+  document.getElementById('carecard-title').textContent = v('share_title');
+  document.getElementById('carecard-note').textContent = v('share_note');
+  document.getElementById('carecard-download').textContent = v('download');
+  document.getElementById('carecard-close').textContent = v('close');
+  var c = await drawCareCard(pet);
+  var a = document.getElementById('carecard-download');
+  a.href = c.toDataURL('image/png');
+  a.download = 'furfund-care-card-' + String(pet.Name).replace(/[^A-Za-z0-9]/g, '') + '-' + LANG + '.png';
+  c.setAttribute('data-pet-id', petId);
+  c.setAttribute('data-lang', LANG);
+}
+function closeCareCard() { document.getElementById('carecard-modal').classList.remove('open'); }
+function careCardButton(petId) {
+  return '<button class="share-btn" data-pet-id="' + esc(petId) + '" onclick="openCareCard(' + Q + petId + Q + ')">&#128247; ' + v('share') + '</button>';
+}
+
+/* ---------- TreeSHAP explanation ---------- */
+function explanationHtml(ex) {
+  if (!ex) return '';
+  function row(d) {
+    var lab = LANG === 'bm' ? d.label_bm : d.label_en;
+    var mag = Math.min(100, Math.abs(d.log_odds) / 1.2 * 100);
+    var col = d.log_odds > 0 ? '#dc2626' : '#16a34a';
+    return '<div class="shap-row"><span class="shap-lbl">' + esc(lab) + '</span><span class="shap-bar"><span style="width:' + mag.toFixed(0) + '%;background:' + col + ';"></span></span><span class="shap-val" style="color:' + col + ';">' + (d.log_odds > 0 ? '+' : '') + d.log_odds.toFixed(2) + '</span></div>';
+  }
+  var h = '<div id="shap-explain" class="shap"><h4 style="margin:0.9rem 0 0.3rem;">' + v('why') + '</h4>';
+  if (ex.top_risk_drivers.length) h += '<div class="shap-sub">' + v('raises') + '</div>' + ex.top_risk_drivers.map(row).join('');
+  if (ex.top_protective_factors.length) h += '<div class="shap-sub">' + v('lowers') + '</div>' + ex.top_protective_factors.map(row).join('');
+  return h + '<p style="font-size:0.76rem;color:var(--muted);margin:0.4rem 0 0;">' + v('why_note') + '</p></div>';
+}
+
+/* ---------- Embed widget preview ---------- */
+var embedPetsLoaded = false;
+async function initEmbed() {
+  var sel = document.getElementById('embed-pet');
+  if (!embedPetsLoaded) {
+    var res = await fetch('/api/pets'); var data = await res.json();
+    sel.innerHTML = data.pets.map(function(p) { return '<option value="' + p.PetID + '">' + esc(p.Name) + ' (' + p.PetID + ', ' + esc(p.StateName) + ')</option>'; }).join('');
+    embedPetsLoaded = true;
+  }
+  await updateEmbed();
+}
+async function updateEmbed() {
+  var pet = document.getElementById('embed-pet').value || 'synthetic-01';
+  var lang = document.getElementById('embed-lang').value || 'en';
+  var res = await fetch('/api/embed/snippet?pet_id=' + encodeURIComponent(pet) + '&lang=' + lang);
+  var s = await res.json();
+  document.getElementById('embed-script').textContent = s.script_snippet;
+  document.getElementById('embed-iframe-code').textContent = s.iframe_snippet;
+  document.getElementById('embed-preview').src = s.preview_url;
+  applyEmbedI18n();
+}
+function copySnippet(id) {
+  var txt = document.getElementById(id).textContent;
+  var done = function() { var el = document.getElementById(id + '-copied'); el.textContent = v('copied'); setTimeout(function(){ el.textContent = ''; }, 1500); };
+  if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(done, done); } else { done(); }
+}
+function applyEmbedI18n() {
+  ['embed_h', 'embed_p', 'embed_note', 'preview', 'script_lbl', 'iframe_lbl', 'embed_pet', 'embed_lang'].forEach(function(k) {
+    var el = document.getElementById(k.replace(/_/g, '-') + '-lbl') || document.getElementById(k.replace(/_/g, '-'));
+    if (el) el.textContent = v(k);
+  });
+  document.querySelectorAll('.copy-btn').forEach(function(b) { b.textContent = v('copy'); });
+  var tab = document.querySelector('[data-i18n="tab_embed"]');
+  if (tab) tab.textContent = LANG === 'bm' ? '5. Benamkan di PetFinder.my' : '5. Embed on PetFinder.my';
+}
+
+/* ---------- Telemetry ---------- */
+var lastTelemetry = null;
+async function loadTelemetry() {
+  var res = await fetch('/api/telemetry');
+  lastTelemetry = await res.json();
+  renderTelemetry();
+}
+function renderTelemetry() {
+  var el = document.getElementById('telemetry-box');
+  if (!el || !lastTelemetry) return;
+  var x = lastTelemetry;
+  var lat = x.median_inference_ms_live != null ? x.median_inference_ms_live + ' ms' : (x.median_inference_ms_benchmark + ' ms');
+  var c = x.estimated_hosting_inference_cost_usd_per_1k_mau;
+  el.innerHTML = '<h3 style="margin-top:0;">' + v('tel_h') + '</h3><div class="kpi-grid">' +
+    '<div class="kpi"><div class="val" id="tel-requests">' + x.requests_served + '</div><div class="lbl">' + v('tel_req') + '</div></div>' +
+    '<div class="kpi"><div class="val" id="tel-latency">' + lat + '</div><div class="lbl">' + v('tel_lat') + '</div></div>' +
+    '<div class="kpi"><div class="val" id="tel-blocked">' + x.blocked.total + '</div><div class="lbl">' + v('tel_block') + '</div></div>' +
+    '<div class="kpi"><div class="val" id="tel-cost">$' + c.free_tier.toFixed(2) + '&ndash;$' + c.micro_vps_upper.toFixed(2) + '</div><div class="lbl">' + v('tel_cost') + '</div></div></div>' +
+    '<p style="font-size:0.82rem;color:var(--muted);margin:0;">' + v('tel_detail') + ': <strong>' + x.blocked.rate_limit + '</strong> &middot; ' + v('tel_hp') + ': <strong>' + x.blocked.honeypot + '</strong> &middot; ' + v('tel_dup') + ': <strong>' + x.blocked.duplicate_payload + '</strong> &middot; ' + v('tel_replay') + ': <strong>' + x.idempotent_replays + '</strong> &middot; ' + esc(c.note) + '</p>';
+}
+
+
 var activeCheckout = null;
 var LANG = 'en';
 var lastPets = null;
@@ -231,7 +497,7 @@ var Q = String.fromCharCode(39);
 var I18N = {
   en: {
     title: 'FurFund AI &middot; PetFinder.my Smart Micro-Sponsorship Engine',
-    sub: 'Zero-API-cost LightGBM care-need targeting &amp; digital fundraising for shelters and solo rescuers (MIT License)',
+    sub: 'Zero-API-cost ML care-need targeting &amp; digital fundraising for shelters and solo rescuers (MIT License)',
     tab_donor: '1. Donor Micro-Sponsorship Feed',
     tab_scorer: '2. Score a Fresh Pet Listing (Live ML)',
     tab_roi: '3. Solo-Rescuer ROI Calculator',
@@ -247,7 +513,7 @@ var I18N = {
     urgency: 'Urgency', mo: 'mo', photos: 'Photos', risk: 'AI Long-Stay Risk (&gt;100d)', stay: 'Est. Stay', d: 'd',
     total: 'Total Care Target', goal: 'Recommended Care Campaign Goal',
     scorer_title: 'Test Live CPU Inference on Any Fresh Pet Profile',
-    scorer_desc: 'Enter any new pet profile below. Our LightGBM models compute long-stay risk, expected stay days, an itemized RM care budget, and free profile-improvement nudges in ~10 ms.',
+    scorer_desc: 'Enter any new pet profile below. Our v4 CPU ensemble computes long-stay risk, expected stay days, an itemized RM care budget, and free profile-improvement nudges in ~10 ms.',
     f_name: 'Pet Name', f_species: 'Species', f_age: 'Age (months)', f_breed: 'Breed Code (307=Mixed)', f_state: 'State',
     f_vax: 'Vaccinated', f_dew: 'Dewormed', f_ster: 'Sterilized', f_health: 'Health', f_photos: 'Photos Uploaded', f_fee: 'Adoption Fee (RM)', f_rescuer: 'Rescuer Type', f_desc: 'Profile Description',
     yes: 'Yes', no: 'No', notsure: 'Not Sure', healthy: 'Healthy', minor: 'Minor Injury', serious: 'Serious Injury', solo: 'Solo Individual Rescuer', shelter: 'Established Shelter',
@@ -273,7 +539,7 @@ var I18N = {
   },
   bm: {
     title: 'FurFund AI &middot; Enjin Mikro-Tajaan Pintar PetFinder.my',
-    sub: 'Sasaran keperluan penjagaan LightGBM tanpa kos API &amp; kutipan dana digital untuk pusat perlindungan dan penyelamat individu (Lesen MIT)',
+    sub: 'Sasaran keperluan penjagaan ML tanpa kos API &amp; kutipan dana digital untuk pusat perlindungan dan penyelamat individu (Lesen MIT)',
     tab_donor: '1. Suapan Mikro-Tajaan Penderma',
     tab_scorer: '2. Nilai Penyenaraian Haiwan Baharu (ML Langsung)',
     tab_roi: '3. Kalkulator ROI Penyelamat Individu',
@@ -289,7 +555,7 @@ var I18N = {
     urgency: 'Keutamaan', mo: 'bulan', photos: 'Gambar', risk: 'Risiko Tinggal Lama AI (&gt;100 hari)', stay: 'Anggaran Tinggal', d: 'hari',
     total: 'Jumlah Sasaran Penjagaan', goal: 'Sasaran Kempen Penjagaan Disyorkan',
     scorer_title: 'Uji Inferens CPU Langsung pada Mana-mana Profil Haiwan Baharu',
-    scorer_desc: 'Masukkan profil haiwan baharu di bawah. Model LightGBM kami mengira risiko tinggal lama, jangkaan hari tinggal, bajet penjagaan RM yang terperinci, dan cadangan penambahbaikan profil percuma dalam ~10 ms.',
+    scorer_desc: 'Masukkan profil haiwan baharu di bawah. Ensemble CPU v4 kami mengira risiko tinggal lama, jangkaan hari tinggal, bajet penjagaan RM yang terperinci, dan cadangan penambahbaikan profil percuma dalam ~10 ms.',
     f_name: 'Nama Haiwan', f_species: 'Spesies', f_age: 'Umur (bulan)', f_breed: 'Kod Baka (307=Kacukan)', f_state: 'Negeri',
     f_vax: 'Divaksin', f_dew: 'Dirawat Cacing', f_ster: 'Dikembiri / Dimandulkan', f_health: 'Kesihatan', f_photos: 'Gambar Dimuat Naik', f_fee: 'Yuran Pengangkatan (RM)', f_rescuer: 'Jenis Penyelamat', f_desc: 'Penerangan Profil',
     yes: 'Ya', no: 'Tidak', notsure: 'Tidak Pasti', healthy: 'Sihat', minor: 'Kecederaan Ringan', serious: 'Kecederaan Serius', solo: 'Penyelamat Individu', shelter: 'Pusat Perlindungan Berdaftar',
@@ -326,6 +592,12 @@ function setLang(lang) {
   if (lastPets) renderPets(lastPets);
   if (lastScore) renderScore(lastScore);
   if (lastRoi) renderRoi(lastRoi);
+  renderTelemetry();
+  applyEmbedI18n();
+  if (document.getElementById('carecard-modal').classList.contains('open')) {
+    var cid = document.getElementById('carecard-canvas').getAttribute('data-pet-id');
+    if (cid) openCareCard(cid);
+  }
   try { localStorage.setItem('furfund_lang', LANG); } catch (e) {}
 }
 
@@ -383,6 +655,7 @@ function switchTab(id, btn) {
   document.getElementById('tab-' + id).classList.add('active');
   btn.classList.add('active');
   if (id === 'dashboard') { loadMetrics(); loadLedger(); }
+  if (id === 'embed') { initEmbed(); }
   if (id === 'roi') { calcRoi(); }
 }
 function urgencyBadge(u) {
@@ -420,6 +693,7 @@ function gapBadges(p) {
   return '<div class="gap-badges">' + b.join('') + '</div>';
 }
 function renderPets(data) {
+  data.pets.forEach(function(p) { PET_INDEX[p.PetID] = p; });
   document.getElementById('synthetic-note').textContent = t('synthetic_note');
   document.getElementById('pet-count').textContent = t('showing').replace('{n}', data.count);
   document.getElementById('pet-grid').innerHTML = data.pets.map(function(p) {
@@ -432,7 +706,7 @@ function renderPets(data) {
       gapBadges(p) + (desc ? '<div class="appeal">' + desc + '</div>' : '') +
       '<div class="meta">' + p.BreedName + ' &middot; ' + p.Age + ' ' + t('mo') + ' &middot; ' + p.StateName + ' &middot; ' + t('photos') + ': ' + p.PhotoAmt + '<br>' + t('risk') + ': <strong>' + (p.p_long_stay*100).toFixed(1) + '%</strong> &middot; ' + t('stay') + ': <strong>' + p.expected_days + t('d') + '</strong></div>' +
       itemsHtml(cp, 'total') +
-      '<div class="tiers">' + tierButtons(p.PetID, p.Name, cp.micro_tiers) + '</div></div>';
+      '<div class="tiers">' + tierButtons(p.PetID, p.Name, cp.micro_tiers) + '</div>' + careCardButton(p.PetID) + '</div>';
   }).join('');
 }
 async function submitScore(e) {
@@ -444,6 +718,11 @@ async function submitScore(e) {
   payload.is_solo_rescuer = payload.is_solo_rescuer === 'true';
   var res = await fetch('/api/score', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload) });
   lastScore = await res.json();
+  if (lastScore && lastScore.care_plan) {
+    PET_INDEX[lastScore.pet_id] = { PetID: lastScore.pet_id, Name: lastScore.name, Species: lastScore.species, Age: payload.Age,
+      StateName: lastScore.state_name, p_long_stay: lastScore.p_long_stay, care_plan: lastScore.care_plan,
+      is_solo_rescuer: payload.is_solo_rescuer, image_path: lastScore.species === 'Dog' ? '/static/pets/dog_kampung_tan.jpg' : '/static/pets/cat_ginger_tabby.jpg' };
+  }
   renderScore(lastScore);
 }
 function renderScore(d) {
@@ -454,7 +733,7 @@ function renderScore(d) {
     '<div style="border-top:1px solid var(--border);padding-top:1rem;"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;"><h3 style="margin:0;">' + d.name + ' (' + (d.species === 'Dog' ? t('dog') : t('cat')) + ', ' + d.state_name + ')</h3>' + urgencyBadge(cp.urgency_score) + '</div>' +
     '<p style="font-size:0.9rem;">' + t('pred_risk') + ': <strong>' + (d.p_long_stay*100).toFixed(1) + '%</strong> &middot; ' + t('exp_stay') + ': <strong>' + d.expected_days + ' ' + t('days') + '</strong> &middot; ' + t('infer') + ': <strong>' + d.inference_ms + ' ms</strong></p>' +
     itemsHtml(cp, 'goal') +
-    '<div class="tiers">' + tierButtons(d.pet_id, d.name, cp.micro_tiers) + '</div>' + nudgesHtml +
+    '<div class="tiers">' + tierButtons(d.pet_id, d.name, cp.micro_tiers) + '</div>' + careCardButton(d.pet_id) + explanationHtml(d.explanation) + nudgesHtml +
     '<h4 style="margin:0.9rem 0 0.3rem;">' + t('embed') + '</h4><pre>' + d.embed_snippet.replace(/</g,'&lt;').replace(/>/g,'&gt;') + '</pre></div>';
 }
 function openCheckout(pet_id, pet_name, tier_name, amount_rm, is_guardian_pass) {
@@ -518,14 +797,23 @@ async function loadMetrics() {
   var res = await fetch('/api/metrics');
   var m = await res.json();
   var ff = m.unit_economics.furfund_ai_system;
+  var rows = m.long_stay_models;
+  var kpiAuc = m.long_stay_models[2].roc_auc;
+  var lift = m.targeting_metrics.top20_lift;
+  if (m.v4 && m.v4.benchmark_table) {
+    rows = m.v4.benchmark_table;
+    kpiAuc = rows[8].roc_auc;
+    lift = rows[8].top20_lift;
+  }
   document.getElementById('kpi-row').innerHTML =
-    '<div class="kpi"><div class="val">' + m.long_stay_models[2].roc_auc + '</div><div class="lbl">5-Fold GroupKFold ROC-AUC</div></div>' +
-    '<div class="kpi"><div class="val">' + m.targeting_metrics.top20_lift + 'x</div><div class="lbl">Top-20% Long-Stay Targeting Lift</div></div>' +
+    '<div class="kpi"><div class="val" id="kpi-auc">' + kpiAuc + '</div><div class="lbl">' + (LANG === 'bm' ? 'ROC-AUC Ensemble v4 (5-Lipatan GroupKFold)' : 'v4 Ensemble 5-Fold GroupKFold ROC-AUC') + '</div></div>' +
+    '<div class="kpi"><div class="val">' + lift + 'x</div><div class="lbl">' + (LANG === 'bm' ? 'Gandaan Sasaran Tinggal Lama 20% Teratas' : 'Top-20% Long-Stay Targeting Lift') + '</div></div>' +
     '<div class="kpi"><div class="val">$' + ff.hosting_inference_cost_usd_per_1k_mau.toFixed(2) + '</div><div class="lbl">Hosting + Inference / 1,000 MAU</div></div>' +
     '<div class="kpi"><div class="val">$' + ff.net_funds_to_shelters_usd_per_1k_mau.toFixed(2) + '</div><div class="lbl">Est. Net Raised / 1,000 MAU (' + ff.net_margin_pct + '% margin)</div></div>';
-  document.querySelector('#bench-table tbody').innerHTML = m.long_stay_models.map(function(r){
+  document.querySelector('#bench-table tbody').innerHTML = rows.map(function(r){
     return '<tr><td>' + r.model + '</td><td><strong>' + r.roc_auc.toFixed(4) + '</strong></td><td>' + r.pr_auc.toFixed(4) + '</td><td>' + r.ece.toFixed(4) + '</td></tr>';
   }).join('');
+  loadTelemetry();
 }
 async function loadLedger() {
   var res = await fetch('/api/ledger');
@@ -543,7 +831,7 @@ async function loadLedger() {
   setLang(saved);
   loadPets();
   var tb = new URLSearchParams(location.search).get('tab');
-  if (tb && document.getElementById('tab-' + tb)) { var btns = document.querySelectorAll('.tabs .tab'); var order = ['donor','scorer','roi','dashboard']; switchTab(tb, btns[order.indexOf(tb)]); }
+  if (tb && document.getElementById('tab-' + tb)) { var btns = document.querySelectorAll('.tabs .tab'); var order = ['donor','scorer','roi','dashboard','embed']; switchTab(tb, btns[order.indexOf(tb)]); }
   calcRoi();
 })();
 

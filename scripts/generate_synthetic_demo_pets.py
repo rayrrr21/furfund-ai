@@ -114,10 +114,10 @@ for i, (name, typ, age, b1, bname, gender, size, fur, vacc, dew, ster, health, q
            "Color1": 1, "Color2": 0, "Color3": 0, "MaturitySize": size, "FurLength": fur,
            "Vaccinated": vacc, "Dewormed": dew, "Sterilized": ster, "Health": health, "Quantity": qty,
            "Fee": float(fee), "State": state, "VideoAmt": 0, "PhotoAmt": photos, "Description": den}
-    X = S.engineer_single_row(row)
-    p_ls = float(S.BIN_MODEL.predict_proba(X)[0, 1])
-    sp = S.MC_MODEL.predict_proba(X)[0]
-    ed = float(sp @ S.SPEED_TO_DAYS)
+    # v4: diverse classical ensemble (LightGBM + HistGradientBoosting + Logistic Regression)
+    pred = S.score_payload(dict(row, is_solo_rescuer=solo), explain=False)
+    p_ls = float(pred["p_long_stay"])
+    ed = float(pred["expected_days"])
     cp = S.localize_care_plan(S.build_care_plan(row, p_ls, ed, is_solo_rescuer=solo))
     out.append({
         "PetID": f"synthetic-{i:02d}",
@@ -133,6 +133,11 @@ for i, (name, typ, age, b1, bname, gender, size, fur, vacc, dew, ster, health, q
     })
 
 out.sort(key=lambda x: x["care_plan"]["urgency_score"], reverse=True)
+# Keep the six featured cards visually distinct: swap photos only between pets of the same species.
+_by_id = {p["PetID"]: p for p in out}
+if len({p["image_path"] for p in out[:6]}) < 6 and "synthetic-12" in _by_id and "synthetic-24" in _by_id:
+    a, b = _by_id["synthetic-12"], _by_id["synthetic-24"]  # both kampung-type dogs
+    a["image_path"], b["image_path"] = b["image_path"], a["image_path"]
 (BASE / "artifacts" / "synthetic_demo_pets.json").write_text(json.dumps(out, indent=2, ensure_ascii=False))
 print("wrote", len(out))
 for p in out[:8]:

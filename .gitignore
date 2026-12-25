@@ -30,3 +30,8 @@ access_token
 .idea/
 screenshots/07_synthetic_feed_en.png
 screenshots/08_synthetic_feed_bm.png
+
+# Notebook-generated exports and OOF arrays (not needed by the app)
+artifacts/v4_oof_predictions.npz
+artifacts/furfund_v4_ensemble_notebook.joblib
+artifacts/furfund_v1_reference_notebook.joblib

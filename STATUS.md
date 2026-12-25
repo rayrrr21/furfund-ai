@@ -1,4 +1,4 @@
-# PetFinder.my AI Fur Good — Submission Status & Deployment Guide (v3)
+# PetFinder.my AI Fur Good — Submission Status & Deployment Guide (v4)
 
 **Competition:** `petfinder-ai-fur-good` ($50,000: $35K Main Track + $15K Category Awards)  
 **Deadline:** Sunday, Feb 28, 2027 at 4:59 PM MT (11:59 PM UTC)  
@@ -6,6 +6,16 @@
 **License:** MIT (code) / CC BY 4.0 (writeup)
 
 ---
+
+## v4 upgrade (Dec 24, 2026)
+
+1. **Model:** v4 diverse classical ensemble (LightGBM 0.40 + HistGradientBoosting 0.25 + logistic regression 0.35), 92 leak-free features. Same 5-fold GroupKFold by RescuerID: ROC-AUC **0.7776** (v1 0.7530), PR-AUC **0.5712** (v1 0.5370), Brier 0.1616 (v1 0.1682), ECE **0.0080** (v1 0.0095), top-20% lift **2.146x** (v1 2.054x). Nested-weight ensemble 0.7769. Ordinal QWK **0.3488** (v1 0.3370). Bundle **2.07 MB**; median end-to-end single-listing latency **12.07 ms** including TreeSHAP explanations (p95 20.42 ms). Caveats: fold 2 v4 0.7389 vs v1 0.7494; Pulau Pinang subgroup 0.7503 vs 0.7599; without rescuer-volume features v4 LightGBM is 0.7555.
+2. **Explanations:** `/api/score` returns exact LightGBM TreeSHAP drivers grouped into EN/BM factors.
+3. **Embed widget:** `/embed/widget.js`, `/embed/card/{pet_id}`, `/api/embed/snippet`, and tab 5 with live preview and copyable snippets.
+4. **Shareable care-card:** client-side canvas PNG, EN/BM, on donor cards and scorer results.
+5. **Safeguards:** per-IP sliding-window rate limits (429 + Retry-After, `FURFUND_RATE_LIMIT_PER_MIN`), honeypot, idempotency replay, duplicate-payload check (409), `/api/telemetry` on the dashboard.
+6. **Synthetic feed rescored** with the v4 ensemble; two same-species photos swapped so the six featured cards stay unique.
+7. **Notebook:** v4 sections added; executed locally with 0 errors; pushed to Kaggle as kernel version 3.
 
 ## v2 Upgrades (approved by Ray, built Dec 19, 2026)
 
@@ -51,16 +61,17 @@ Solo-rescuer facts (training data): 3,783 of 5,595 rescuers (67.6%) have one lis
 
 ## Deploy the live URL (needs Ray's hosting account)
 
-1. **Local repo is ready** in this folder (initial commit on `main`, author `Ray Richardson <rayrichardson.ut@agentmail.to>`). `rayrrr21/furfund-ai` does not exist yet on GitHub, and nothing has been pushed. After Ray approves publishing, create the public repo and push:
+1. **Public GitHub repo (Ray approved publishing, Dec 19, 2026):** https://github.com/rayrrr21/furfund-ai is created and public, and the local `origin` remote points to it. **Partial upload:** the 23 text files on `main` match the local blobs exactly (verified by git blob SHA). The 23 binary files are **not** on GitHub yet: 11 pet JPEGs, 10 PNG charts/screenshots, and 2 LightGBM `.joblib` model bundles. The GitHub connector's file tools accept text only. A base64 test upload was stored as base64 text, not binary, so it was deleted. The app cannot run from the repo until the binaries are there, because the model bundle and photos are missing.
+   To finish with a real `git push`, which preserves binaries and the local author email, run this from a machine where `gh` is logged in as `rayrrr21`:
    ```bash
-   cd /workspace/prize-arbitrage/kaggle-work/petfinder-ai-fur-good && gh repo create rayrrr21/furfund-ai --public --source=. --remote=origin --push
+   git clone /workspace/prize-arbitrage/kaggle-work/furfund-ai-main.bundle furfund-ai && cd furfund-ai && git remote add origin https://github.com/rayrrr21/furfund-ai.git && git push --force origin main
    ```
-   (`gh` on the box is not logged in. Alternatively, create the empty public repo `rayrrr21/furfund-ai` on github.com, then `git remote add origin https://github.com/rayrrr21/furfund-ai.git && git push -u origin main`.) The GitHub connector is signed in as `rayrrr21` and could create the repo and push the files instead.
+   The force push replaces the connector's text-only commits, whose author email is the GitHub account's personal address, with the two local commits authored as `rayrichardson.ut@agentmail.to`. Without the bundle, run `git push --force origin main` from this folder.
 2. **Render free tier:** dashboard → New → Blueprint → pick the repo (`render.yaml`) → deploy. Or **Hugging Face Spaces:** create a Docker Space, copy `HF_SPACES_README.md` to `README.md`, push the files.
 3. Check `https://<live-url>/api/health` returns `"status":"ok"` and `"demo_profiles":"synthetic"`; keep it online through judging (winners anticipated Apr 30, 2027).
 
 ## Submission checklist (before Sun Feb 28, 2027, 4:59 PM MT)
 
-- [ ] Ray approves public push → create/push `rayrrr21/furfund-ai`, deploy live URL + public GitHub repo; paste both into `WRITEUP-DRAFT.md`.
+- [ ] Public repo created: https://github.com/rayrrr21/furfund-ai (text files only so far; binary photos/models still need a git push) → deploy live URL; paste both into `WRITEUP-DRAFT.md`.
 - [ ] Record ≤3-minute video from `DEMO-VIDEO-SCRIPT.md`; upload to YouTube; capture cover image.
-- [ ] Create the Kaggle Writeup, attach notebook v2 under Project Files, add media gallery, click **Submit**.
+- [ ] Create the Kaggle Writeup, attach notebook v3 (kernel version 3, includes v4 modeling) under Project Files, add media gallery, click **Submit**.

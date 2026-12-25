@@ -1,0 +1,643 @@
+{
+  "cv_scheme": "5-fold GroupKFold by RescuerID; TF-IDF, SVD, text-risk model and target encodings fitted inside each training fold; target encoding and text-risk are inner-OOF (rescuer-grouped) on training rows; LightGBM early stopping uses an inner rescuer-grouped holdout of the training fold (outer validation labels never used).",
+  "benchmark_table": [
+    {
+      "model": "Prevalence Baseline (Dummy)",
+      "roc_auc": 0.4623,
+      "pr_auc": 0.2638,
+      "log_loss": 0.5941,
+      "brier": 0.202,
+      "ece": 0.0,
+      "top20_lift": 0.901,
+      "top20_precision": 0.2521
+    },
+    {
+      "model": "Regularized Logistic Regression (v1 tabular)",
+      "roc_auc": 0.7279,
+      "pr_auc": 0.5025,
+      "log_loss": 0.5269,
+      "brier": 0.1748,
+      "ece": 0.0187,
+      "top20_lift": 1.943,
+      "top20_precision": 0.5438
+    },
+    {
+      "model": "v1 LightGBM (Tabular) - reproduced",
+      "roc_auc": 0.753,
+      "pr_auc": 0.537,
+      "log_loss": 0.5085,
+      "brier": 0.1682,
+      "ece": 0.0095,
+      "top20_lift": 2.054,
+      "top20_precision": 0.5749
+    },
+    {
+      "model": "v1 LightGBM (Tabular + Text SVD) - reproduced",
+      "roc_auc": 0.7492,
+      "pr_auc": 0.5321,
+      "log_loss": 0.5117,
+      "brier": 0.1693,
+      "ece": 0.0066,
+      "top20_lift": 2.035,
+      "top20_precision": 0.5695
+    },
+    {
+      "model": "v4 LightGBM without rescuer-volume features",
+      "roc_auc": 0.7555,
+      "pr_auc": 0.5434,
+      "log_loss": 0.5066,
+      "brier": 0.1675,
+      "ece": 0.0056,
+      "top20_lift": 2.065,
+      "top20_precision": 0.5782
+    },
+    {
+      "model": "v4 Feature-Engineered LightGBM",
+      "roc_auc": 0.7735,
+      "pr_auc": 0.5676,
+      "log_loss": 0.4941,
+      "brier": 0.1624,
+      "ece": 0.0099,
+      "top20_lift": 2.149,
+      "top20_precision": 0.6015
+    },
+    {
+      "model": "v4 HistGradientBoosting",
+      "roc_auc": 0.7705,
+      "pr_auc": 0.563,
+      "log_loss": 0.4967,
+      "brier": 0.1636,
+      "ece": 0.0158,
+      "top20_lift": 2.108,
+      "top20_precision": 0.5902
+    },
+    {
+      "model": "v4 Regularized Logistic Regression",
+      "roc_auc": 0.7664,
+      "pr_auc": 0.548,
+      "log_loss": 0.5013,
+      "brier": 0.1659,
+      "ece": 0.0174,
+      "top20_lift": 2.054,
+      "top20_precision": 0.5749
+    },
+    {
+      "model": "v4 Diverse Ensemble (fixed 0.40 LGB + 0.25 HGB + 0.35 LR)",
+      "roc_auc": 0.7776,
+      "pr_auc": 0.5712,
+      "log_loss": 0.4904,
+      "brier": 0.1616,
+      "ece": 0.008,
+      "top20_lift": 2.146,
+      "top20_precision": 0.6009
+    },
+    {
+      "model": "v4 Diverse Ensemble (nested-selected weights)",
+      "roc_auc": 0.7769,
+      "pr_auc": 0.5699,
+      "log_loss": 0.4911,
+      "brier": 0.1618,
+      "ece": 0.0084,
+      "top20_lift": 2.143,
+      "top20_precision": 0.5999
+    }
+  ],
+  "fold_roc_auc": {
+    "v1_lgb": [
+      0.7644,
+      0.7494,
+      0.7545,
+      0.7536,
+      0.7482
+    ],
+    "v4_blend": [
+      0.8198,
+      0.7389,
+      0.7763,
+      0.7948,
+      0.7755
+    ]
+  },
+  "blend_weights_fixed": {
+    "lgb": 0.4,
+    "hgb": 0.25,
+    "lr": 0.35
+  },
+  "blend_weights_nested_per_fold": [
+    [
+      0.4,
+      0.25,
+      0.35
+    ],
+    [
+      0.55,
+      0.1,
+      0.35
+    ],
+    [
+      0.35,
+      0.3,
+      0.35
+    ],
+    [
+      0.2,
+      0.4,
+      0.4
+    ],
+    [
+      0.35,
+      0.25,
+      0.4
+    ]
+  ],
+  "ordinal_adoption_speed": {
+    "v1": {
+      "qwk_optimized_thresholds": 0.337,
+      "qwk_rounded": 0.2423,
+      "thresholds": [
+        0.515,
+        1.73,
+        2.522,
+        2.785
+      ]
+    },
+    "v4": {
+      "qwk_optimized_thresholds": 0.3488,
+      "qwk_rounded": 0.2568,
+      "thresholds": [
+        0.519,
+        1.691,
+        2.514,
+        2.751
+      ]
+    }
+  },
+  "subgroup_error_analysis": {
+    "Dogs": {
+      "n": 8132,
+      "actual_long_stay_rate": 0.2969,
+      "v1_pred_mean": 0.2977,
+      "v4_pred_mean": 0.2876,
+      "v1_roc_auc": 0.7614,
+      "v4_roc_auc": 0.7751,
+      "v4_ece": 0.0139,
+      "v4_brier": 0.1668
+    },
+    "Cats": {
+      "n": 6861,
+      "actual_long_stay_rate": 0.2599,
+      "v1_pred_mean": 0.2596,
+      "v4_pred_mean": 0.2563,
+      "v1_roc_auc": 0.7398,
+      "v4_roc_auc": 0.7782,
+      "v4_ece": 0.0105,
+      "v4_brier": 0.156
+    },
+    "Solo rescuer (1 listing)": {
+      "n": 3783,
+      "actual_long_stay_rate": 0.4367,
+      "v1_pred_mean": 0.3329,
+      "v4_pred_mean": 0.428,
+      "v1_roc_auc": 0.7133,
+      "v4_roc_auc": 0.7291,
+      "v4_ece": 0.0125,
+      "v4_brier": 0.2077
+    },
+    "Multi-listing rescuer / shelter": {
+      "n": 11210,
+      "actual_long_stay_rate": 0.227,
+      "v1_pred_mean": 0.2625,
+      "v4_pred_mean": 0.221,
+      "v1_roc_auc": 0.7572,
+      "v4_roc_auc": 0.7666,
+      "v4_ece": 0.0099,
+      "v4_brier": 0.1463
+    },
+    "No photos": {
+      "n": 341,
+      "actual_long_stay_rate": 0.6246,
+      "v1_pred_mean": 0.5846,
+      "v4_pred_mean": 0.59,
+      "v1_roc_auc": 0.6498,
+      "v4_roc_auc": 0.7254,
+      "v4_ece": 0.0591,
+      "v4_brier": 0.2022
+    },
+    "Injured (Health > 1)": {
+      "n": 515,
+      "actual_long_stay_rate": 0.3592,
+      "v1_pred_mean": 0.3304,
+      "v4_pred_mean": 0.3346,
+      "v1_roc_auc": 0.7453,
+      "v4_roc_auc": 0.7606,
+      "v4_ece": 0.0391,
+      "v4_brier": 0.1889
+    },
+    "Senior (48+ months)": {
+      "n": 891,
+      "actual_long_stay_rate": 0.3333,
+      "v1_pred_mean": 0.328,
+      "v4_pred_mean": 0.3227,
+      "v1_roc_auc": 0.7499,
+      "v4_roc_auc": 0.7646,
+      "v4_ece": 0.0329,
+      "v4_brier": 0.1806
+    },
+    "Puppy/kitten (<= 3 months)": {
+      "n": 7952,
+      "actual_long_stay_rate": 0.1846,
+      "v1_pred_mean": 0.1929,
+      "v4_pred_mean": 0.1859,
+      "v1_roc_auc": 0.716,
+      "v4_roc_auc": 0.7661,
+      "v4_ece": 0.0101,
+      "v4_brier": 0.1275
+    },
+    "Unvaccinated": {
+      "n": 7227,
+      "actual_long_stay_rate": 0.2315,
+      "v1_pred_mean": 0.2314,
+      "v4_pred_mean": 0.2289,
+      "v1_roc_auc": 0.7472,
+      "v4_roc_auc": 0.7815,
+      "v4_ece": 0.0107,
+      "v4_brier": 0.1424
+    },
+    "Description in BM": {
+      "n": 434,
+      "actual_long_stay_rate": 0.3272,
+      "v1_pred_mean": 0.2771,
+      "v4_pred_mean": 0.3134,
+      "v1_roc_auc": 0.7152,
+      "v4_roc_auc": 0.7339,
+      "v4_ece": 0.0502,
+      "v4_brier": 0.1876
+    },
+    "State: Selangor": {
+      "n": 8714,
+      "actual_long_stay_rate": 0.247,
+      "v1_pred_mean": 0.2559,
+      "v4_pred_mean": 0.2469,
+      "v1_roc_auc": 0.7532,
+      "v4_roc_auc": 0.78,
+      "v4_ece": 0.0066,
+      "v4_brier": 0.1498
+    },
+    "State: Kuala Lumpur": {
+      "n": 3845,
+      "actual_long_stay_rate": 0.31,
+      "v1_pred_mean": 0.3041,
+      "v4_pred_mean": 0.296,
+      "v1_roc_auc": 0.7474,
+      "v4_roc_auc": 0.777,
+      "v4_ece": 0.0225,
+      "v4_brier": 0.1712
+    },
+    "State: Pulau Pinang": {
+      "n": 843,
+      "actual_long_stay_rate": 0.3559,
+      "v1_pred_mean": 0.3211,
+      "v4_pred_mean": 0.3121,
+      "v1_roc_auc": 0.7599,
+      "v4_roc_auc": 0.7503,
+      "v4_ece": 0.0454,
+      "v4_brier": 0.1888
+    },
+    "State: Johor": {
+      "n": 507,
+      "actual_long_stay_rate": 0.2604,
+      "v1_pred_mean": 0.3079,
+      "v4_pred_mean": 0.3185,
+      "v1_roc_auc": 0.7223,
+      "v4_roc_auc": 0.7579,
+      "v4_ece": 0.0588,
+      "v4_brier": 0.163
+    },
+    "State: Perak": {
+      "n": 420,
+      "actual_long_stay_rate": 0.3357,
+      "v1_pred_mean": 0.3482,
+      "v4_pred_mean": 0.368,
+      "v1_roc_auc": 0.6645,
+      "v4_roc_auc": 0.6874,
+      "v4_ece": 0.0636,
+      "v4_brier": 0.2038
+    }
+  },
+  "failure_modes": {
+    "long_stay_scored_below_0.15": {
+      "n": 432,
+      "share_solo_rescuer": 0.044,
+      "share_dogs": 0.576,
+      "median_age_months": 2.0,
+      "median_photos": 3.0,
+      "share_no_photos": 0.009,
+      "median_desc_len": 285.5,
+      "share_unvaccinated": 0.593
+    },
+    "adopted_sooner_scored_above_0.60": {
+      "n": 386,
+      "share_solo_rescuer": 0.642,
+      "share_dogs": 0.684,
+      "median_age_months": 12.0,
+      "median_photos": 2.0,
+      "share_no_photos": 0.111,
+      "median_desc_len": 195.0,
+      "share_unvaccinated": 0.264
+    },
+    "overall_reference": {
+      "n": 14993,
+      "share_solo_rescuer": 0.252,
+      "share_dogs": 0.542,
+      "median_age_months": 3.0,
+      "median_photos": 3.0,
+      "share_no_photos": 0.023,
+      "median_desc_len": 238.0,
+      "share_unvaccinated": 0.482
+    }
+  },
+  "calibration_curve_v4": [
+    {
+      "bin": 0,
+      "pred_mean": 0.0382,
+      "obs_rate": 0.0373,
+      "n": 1500
+    },
+    {
+      "bin": 1,
+      "pred_mean": 0.0752,
+      "obs_rate": 0.0794,
+      "n": 1499
+    },
+    {
+      "bin": 2,
+      "pred_mean": 0.1108,
+      "obs_rate": 0.1074,
+      "n": 1499
+    },
+    {
+      "bin": 3,
+      "pred_mean": 0.1512,
+      "obs_rate": 0.1428,
+      "n": 1499
+    },
+    {
+      "bin": 4,
+      "pred_mean": 0.1981,
+      "obs_rate": 0.2135,
+      "n": 1499
+    },
+    {
+      "bin": 5,
+      "pred_mean": 0.2523,
+      "obs_rate": 0.2607,
+      "n": 1500
+    },
+    {
+      "bin": 6,
+      "pred_mean": 0.3186,
+      "obs_rate": 0.3402,
+      "n": 1499
+    },
+    {
+      "bin": 7,
+      "pred_mean": 0.4009,
+      "obs_rate": 0.4183,
+      "n": 1499
+    },
+    {
+      "bin": 8,
+      "pred_mean": 0.509,
+      "obs_rate": 0.521,
+      "n": 1499
+    },
+    {
+      "bin": 9,
+      "pred_mean": 0.6783,
+      "obs_rate": 0.6787,
+      "n": 1500
+    }
+  ],
+  "calibration_curve_v1": [
+    {
+      "bin": 0,
+      "pred_mean": 0.0575,
+      "obs_rate": 0.052,
+      "n": 1500
+    },
+    {
+      "bin": 1,
+      "pred_mean": 0.0969,
+      "obs_rate": 0.0954,
+      "n": 1499
+    },
+    {
+      "bin": 2,
+      "pred_mean": 0.1286,
+      "obs_rate": 0.1401,
+      "n": 1499
+    },
+    {
+      "bin": 3,
+      "pred_mean": 0.1629,
+      "obs_rate": 0.1714,
+      "n": 1499
+    },
+    {
+      "bin": 4,
+      "pred_mean": 0.2055,
+      "obs_rate": 0.1988,
+      "n": 1499
+    },
+    {
+      "bin": 5,
+      "pred_mean": 0.2598,
+      "obs_rate": 0.268,
+      "n": 1500
+    },
+    {
+      "bin": 6,
+      "pred_mean": 0.326,
+      "obs_rate": 0.3115,
+      "n": 1499
+    },
+    {
+      "bin": 7,
+      "pred_mean": 0.4055,
+      "obs_rate": 0.4123,
+      "n": 1499
+    },
+    {
+      "bin": 8,
+      "pred_mean": 0.5051,
+      "obs_rate": 0.505,
+      "n": 1499
+    },
+    {
+      "bin": 9,
+      "pred_mean": 0.6546,
+      "obs_rate": 0.6447,
+      "n": 1500
+    }
+  ],
+  "treeshap_group_importance": [
+    {
+      "group": "desc_text",
+      "label_en": "Description wording (text model)",
+      "label_bm": "Gaya penulisan penerangan (model teks)",
+      "mean_abs_log_odds": 0.7312
+    },
+    {
+      "group": "rescuer",
+      "label_en": "Rescuer type (solo rescuer vs shelter)",
+      "label_bm": "Jenis penyelamat (individu vs pusat perlindungan)",
+      "mean_abs_log_odds": 0.5551
+    },
+    {
+      "group": "age",
+      "label_en": "Age",
+      "label_bm": "Umur",
+      "mean_abs_log_odds": 0.4351
+    },
+    {
+      "group": "breed",
+      "label_en": "Breed",
+      "label_bm": "Baka",
+      "mean_abs_log_odds": 0.4254
+    },
+    {
+      "group": "desc_style",
+      "label_en": "Description length & style",
+      "label_bm": "Panjang & gaya penerangan",
+      "mean_abs_log_odds": 0.2286
+    },
+    {
+      "group": "care_interaction",
+      "label_en": "Age x care-gap interaction",
+      "label_bm": "Interaksi umur x jurang penjagaan",
+      "mean_abs_log_odds": 0.1878
+    },
+    {
+      "group": "photos",
+      "label_en": "Photos & videos",
+      "label_bm": "Gambar & video",
+      "mean_abs_log_odds": 0.1412
+    },
+    {
+      "group": "appearance",
+      "label_en": "Gender, colour, size & fur",
+      "label_bm": "Jantina, warna, saiz & bulu",
+      "mean_abs_log_odds": 0.1094
+    },
+    {
+      "group": "quantity",
+      "label_en": "Number of pets in listing",
+      "label_bm": "Bilangan haiwan dalam penyenaraian",
+      "mean_abs_log_odds": 0.1072
+    },
+    {
+      "group": "state",
+      "label_en": "State / location",
+      "label_bm": "Negeri / lokasi",
+      "mean_abs_log_odds": 0.1025
+    },
+    {
+      "group": "fee",
+      "label_en": "Adoption fee",
+      "label_bm": "Yuran pengambilan",
+      "mean_abs_log_odds": 0.0835
+    },
+    {
+      "group": "medical",
+      "label_en": "Vaccination, sterilization & health",
+      "label_bm": "Vaksinasi, pemandulan & kesihatan",
+      "mean_abs_log_odds": 0.0814
+    },
+    {
+      "group": "desc_keywords",
+      "label_en": "Description keywords (EN/BM)",
+      "label_bm": "Kata kunci penerangan (EN/BM)",
+      "mean_abs_log_odds": 0.0229
+    },
+    {
+      "group": "species",
+      "label_en": "Species (dog/cat)",
+      "label_bm": "Spesies (anjing/kucing)",
+      "mean_abs_log_odds": 0.0023
+    },
+    {
+      "group": "name",
+      "label_en": "Has a name",
+      "label_bm": "Mempunyai nama",
+      "mean_abs_log_odds": 0.0001
+    }
+  ],
+  "runtime": {
+    "bundle_mb": 2.07,
+    "median_single_listing_ms_with_explanations": 12.07,
+    "lgb_iterations": 301,
+    "mc_iterations": 162,
+    "n_features": 92,
+    "pipeline_wall_sec": 132.1,
+    "p95_single_listing_ms_with_explanations": 20.42,
+    "latency_protocol": "Median over 190 random training listings (after 10 warm-up calls), single CPU process: feature engineering + text model + SVD + 3-model ensemble + ordinal model + TreeSHAP explanation + bilingual care plan."
+  },
+  "features": {
+    "v1_count": 40,
+    "v4_count": 92,
+    "added": [
+      "BM_Word_Count",
+      "EN_Word_Count",
+      "Is_BM_Desc",
+      "Desc_Sentences",
+      "Desc_Digits",
+      "Desc_Has_Contact",
+      "Mentions_BM_Medical",
+      "Mentions_BM_Traits",
+      "Mentions_Special",
+      "Mentions_GoodWith",
+      "Mentions_Fee_Adopt",
+      "Age_x_Gaps",
+      "Age_x_Unvacc",
+      "Age_x_Unsteril",
+      "Fee_x_Mixed",
+      "Fee_x_Purebred",
+      "Photo_x_Video",
+      "Media_Total",
+      "DescLen_per_Photo",
+      "Senior_x_Gaps",
+      "Baby_x_Unvacc",
+      "Injury_x_NoPhoto",
+      "Qty_x_Type",
+      "Rescuer_Volume_log",
+      "Is_Solo_Rescuer",
+      "TE_State",
+      "TE_Breed1",
+      "Text_Risk",
+      "svd_0",
+      "svd_1",
+      "svd_2",
+      "svd_3",
+      "svd_4",
+      "svd_5",
+      "svd_6",
+      "svd_7",
+      "svd_8",
+      "svd_9",
+      "svd_10",
+      "svd_11",
+      "svd_12",
+      "svd_13",
+      "svd_14",
+      "svd_15",
+      "svd_16",
+      "svd_17",
+      "svd_18",
+      "svd_19",
+      "svd_20",
+      "svd_21",
+      "svd_22",
+      "svd_23"
+    ]
+  }
+}
