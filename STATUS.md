@@ -15,7 +15,7 @@
 4. **Shareable care-card:** client-side canvas PNG, EN/BM, on donor cards and scorer results.
 5. **Safeguards:** per-IP sliding-window rate limits (429 + Retry-After, `FURFUND_RATE_LIMIT_PER_MIN`), honeypot, idempotency replay, duplicate-payload check (409), `/api/telemetry` on the dashboard.
 6. **Synthetic feed rescored** with the v4 ensemble; two same-species photos swapped so the six featured cards stay unique.
-7. **Notebook:** v4 sections added; executed locally with 0 errors; pushed to Kaggle as kernel version 3.
+7. **Notebook:** v4 sections added; executed locally with 0 errors; pushed to Kaggle as kernel version 4 after a LightGBM compatibility fix (version 3 failed on Kaggle because eval_X is unsupported there); version 4 completed with no execution errors. Kaggle printed ordinal QWK v1 0.3276 / v4 0.3919 versus local v1 0.3370 / v4 0.3488, so the reported benchmark is the local run.
 
 ## v2 Upgrades (approved by Ray, built Dec 19, 2026)
 
@@ -74,4 +74,4 @@ Solo-rescuer facts (training data): 3,783 of 5,595 rescuers (67.6%) have one lis
 
 - [ ] Public repo created: https://github.com/rayrrr21/furfund-ai (text files only so far; binary photos/models still need a git push) → deploy live URL; paste both into `WRITEUP-DRAFT.md`.
 - [ ] Record ≤3-minute video from `DEMO-VIDEO-SCRIPT.md`; upload to YouTube; capture cover image.
-- [ ] Create the Kaggle Writeup, attach notebook v3 (kernel version 3, includes v4 modeling) under Project Files, add media gallery, click **Submit**.
+- [ ] Create the Kaggle Writeup, attach notebook kernel version 4 (includes v4 modeling) under Project Files, add media gallery, click **Submit**.
